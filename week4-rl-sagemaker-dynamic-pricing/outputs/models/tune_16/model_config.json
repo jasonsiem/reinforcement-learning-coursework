@@ -1,0 +1,158 @@
+{
+  "hyperparameters": {
+    "episodes": 60000,
+    "alpha": 0.0876,
+    "alpha_min": 0.01,
+    "gamma": 0.9569,
+    "epsilon": 1.0,
+    "epsilon_min": 0.02,
+    "epsilon_decay_frac": 0.2979,
+    "inv_buckets": 10,
+    "price_change_penalty": 0.0,
+    "optimistic_init": 0.0,
+    "eval_every": 2000,
+    "eval_seasons": 200,
+    "seed": 116
+  },
+  "inv_buckets": 10,
+  "with_price": false,
+  "ratio_edges": [
+    0.11495152399373032,
+    0.2830438531407304,
+    0.4794820622165762,
+    0.6969357170516584,
+    0.9314847283016272,
+    1.1806233243940747,
+    1.4425875687471592,
+    1.716057029017365,
+    2.0
+  ],
+  "reward_scale": 3794.6984615384613,
+  "best_checkpoint": {
+    "episode": 46000,
+    "epsilon": 0.02,
+    "alpha": 0.0281,
+    "train_reward": 47785.861861800004,
+    "val_total": 48872.957175,
+    "val_revenue": 48600.921075,
+    "val_sell_through": 0.9659301823720312,
+    "val_price_changes": 9.845,
+    "val_lost_sales": 305.37
+  },
+  "train_seconds": 47.9,
+  "demand_params": {
+    "product": {
+      "stock_code": "22086",
+      "description": "PAPER CHAIN KIT 50'S CHRISTMAS"
+    },
+    "source": "UCI Machine Learning Repository, Online Retail (Chen, 2015), CC BY 4.0",
+    "season": {
+      "start": "2011-09-05",
+      "end": "2011-12-04",
+      "weeks": 13
+    },
+    "list_price": 2.95,
+    "unit_cost": 1.475,
+    "salvage_value": 0.3688,
+    "base_weekly_demand": [
+      457.4,
+      496.2,
+      463.9,
+      593.1,
+      662.2,
+      782.7,
+      747.0,
+      1036.9,
+      1642.8,
+      2709.2,
+      2839.4,
+      2507.9,
+      1783.7
+    ],
+    "observed_weekly_units": [
+      495,
+      481,
+      584,
+      347,
+      953,
+      819,
+      698,
+      752,
+      1717,
+      1273,
+      2149,
+      1660,
+      1518
+    ],
+    "observed_weekly_avg_price": [
+      2.722,
+      2.935,
+      2.915,
+      2.917,
+      2.768,
+      2.86,
+      2.963,
+      2.964,
+      2.875,
+      4.611,
+      4.397,
+      3.378,
+      2.96
+    ],
+    "elasticity": -1.529,
+    "elasticity_raw_estimate": -1.529,
+    "elasticity_se": 0.297,
+    "elasticity_n_days": 147,
+    "nb_shape_k": 17.9,
+    "price_multipliers": [
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ],
+    "traffic_levels": [
+      "low",
+      "normal",
+      "high"
+    ],
+    "traffic_multipliers": [
+      0.75,
+      1.0,
+      1.25
+    ],
+    "traffic_transition": [
+      [
+        0.8,
+        0.15,
+        0.05
+      ],
+      [
+        0.1,
+        0.8,
+        0.1
+      ],
+      [
+        0.05,
+        0.15,
+        0.8
+      ]
+    ],
+    "initial_inventory_ratio": [
+      0.6,
+      1.6
+    ],
+    "data_summary": {
+      "raw_lines": 541909,
+      "clean_uk_lines": 481770,
+      "product_lines": 1163,
+      "product_units": 18530,
+      "product_revenue_gbp": 62742.54,
+      "season_units": 13446
+    }
+  }
+}

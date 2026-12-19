@@ -1,0 +1,7 @@
+numpy>=1.24          # environment, Q-learning, DP benchmark (the only dependency of src/)
+pandas>=2.0          # prepare_data.py
+openpyxl>=3.1        # reading Online Retail.xlsx
+matplotlib>=3.8      # make_charts.py
+python-pptx>=1.0     # build_deck.py
+sagemaker>=2.200,<3  # notebook only (on the SageMaker notebook instance)
+boto3                # notebook only

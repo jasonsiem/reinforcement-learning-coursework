@@ -1,0 +1,13 @@
+segment,engagement,q_learning,optimal,myopic,max_q
+Tech Enthusiast,Low,Smartphone,Smartphone,Smartphone,-0.43408980346913134
+Tech Enthusiast,Medium,Smartphone,Smartphone,Smartphone,0.9902165036286654
+Tech Enthusiast,High,Smartphone,Smartphone,Smartphone,1.582318400865291
+Bargain Hunter,Low,Flash Sale,Flash Sale,Travel Package,-0.6143203829189209
+Bargain Hunter,Medium,Flash Sale,Flash Sale,Travel Package,0.10500627336008818
+Bargain Hunter,High,Flash Sale,Flash Sale,Travel Package,0.6325264288104337
+Business Professional,Low,SaaS Software,SaaS Software,SaaS Software,-0.4661321716077339
+Business Professional,Medium,SaaS Software,SaaS Software,SaaS Software,1.2704350958078026
+Business Professional,High,SaaS Software,SaaS Software,SaaS Software,2.447860104346005
+Fitness Fan,Low,Running Shoes,Running Shoes,Travel Package,-0.6183298539174246
+Fitness Fan,Medium,Running Shoes,Running Shoes,Travel Package,0.33788144703073153
+Fitness Fan,High,Running Shoes,Running Shoes,Travel Package,0.9981851746514642

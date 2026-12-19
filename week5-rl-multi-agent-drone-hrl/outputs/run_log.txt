@@ -1,0 +1,63 @@
+Level 3: training goal-conditioned navigation controller ...
+  [L3 nav] ep     1  success=0.053  steps/optimal=2.63
+  [L3 nav] ep   250  success=0.540  steps/optimal=1.30
+  [L3 nav] ep   500  success=0.893  steps/optimal=1.21
+  [L3 nav] ep   750  success=0.970  steps/optimal=1.15
+  [L3 nav] ep  1000  success=0.940  steps/optimal=1.28
+  [L3 nav] ep  1250  success=0.967  steps/optimal=1.15
+  [L3 nav] ep  1500  success=0.963  steps/optimal=1.18
+  [L3 nav] ep  1750  success=0.963  steps/optimal=1.21
+  [L3 nav] ep  2000  success=0.963  steps/optimal=1.24
+  [L3 nav] ep  2250  success=0.973  steps/optimal=1.14
+  [L3 nav] ep  2500  success=0.967  steps/optimal=1.19
+  [L3 nav] ep  2750  success=0.970  steps/optimal=1.25
+  [L3 nav] ep  3000  success=0.980  steps/optimal=1.20
+  [L3 nav] ep  3250  success=0.960  steps/optimal=1.14
+  [L3 nav] ep  3500  success=0.980  steps/optimal=1.20
+  [L3 nav] ep  3750  success=0.980  steps/optimal=1.19
+  [L3 nav] ep  4000  success=0.977  steps/optimal=1.19
+Level 2: training option policy in cooperative mode ...
+  [L2 cooperative] ep  125  eps=0.25  team_reward(avg50)=   31.5
+  [L2 cooperative] ep  250  eps=0.20  team_reward(avg50)=   56.6
+  [L2 cooperative] ep  375  eps=0.15  team_reward(avg50)=   74.6
+  [L2 cooperative] ep  500  eps=0.10  team_reward(avg50)=   81.7
+  [L2 cooperative] ep  625  eps=0.05  team_reward(avg50)=  109.0
+  [L2 cooperative] ep  750  eps=0.02  team_reward(avg50)=  121.0
+  [L2 cooperative] ep  875  eps=0.02  team_reward(avg50)=  128.6
+  [L2 cooperative] ep 1000  eps=0.02  team_reward(avg50)=  113.5
+Level 2: training option policy in competitive mode ...
+  [L2 competitive] ep  125  eps=0.25  team_reward(avg50)=   39.5
+  [L2 competitive] ep  250  eps=0.20  team_reward(avg50)=   53.0
+  [L2 competitive] ep  375  eps=0.15  team_reward(avg50)=   70.8
+  [L2 competitive] ep  500  eps=0.10  team_reward(avg50)=   85.5
+  [L2 competitive] ep  625  eps=0.05  team_reward(avg50)=  121.8
+  [L2 competitive] ep  750  eps=0.02  team_reward(avg50)=  135.2
+  [L2 competitive] ep  875  eps=0.02  team_reward(avg50)=  141.8
+  [L2 competitive] ep 1000  eps=0.02  team_reward(avg50)=  142.1
+Level 1: training cooperate/compete strategy selector ...
+  [L1 selector] ep  200  eps=0.41  team_reward(avg50)=  141.8  validation=  125.6
+  [L1 selector] ep  400  eps=0.32  team_reward(avg50)=  130.7  validation=  125.6
+  [L1 selector] ep  600  eps=0.23  team_reward(avg50)=  141.3  validation=  132.0
+  [L1 selector] ep  800  eps=0.14  team_reward(avg50)=  146.5  validation=  125.7
+  [L1 selector] ep 1000  eps=0.05  team_reward(avg50)=  142.7  validation=  125.7
+  [L1 selector] ep 1200  eps=0.05  team_reward(avg50)=  145.8  validation=  141.3
+  [L1 selector] ep 1400  eps=0.05  team_reward(avg50)=  127.0  validation=  141.3
+  [L1 selector] ep 1600  eps=0.05  team_reward(avg50)=  128.0  validation=  132.8
+  kept selector checkpoint from episode 1200 (validation team reward 141.3)
+Training finished in 112s
+Evaluating 6 strategies on 150 held-out shifts (same seeds for all) ...
+  Random dispatch                    reward=  -49.3  delivered= 25.2  on-time=0.36  wasted= 18.6  crashes=3.91  coop_share=0.00
+  Greedy nearest (rule)              reward=   16.8  delivered= 30.5  on-time=0.42  wasted=  4.4  crashes=3.89  coop_share=1.00
+  HRL - always cooperate             reward=  129.7  delivered= 32.4  on-time=0.46  wasted=  1.0  crashes=1.09  coop_share=1.00
+  HRL - always compete               reward=  147.1  delivered= 34.4  on-time=0.50  wasted= 19.6  crashes=1.16  coop_share=0.00
+  HRL - threshold rule switch        reward=  146.2  delivered= 34.1  on-time=0.49  wasted=  7.2  crashes=1.14  coop_share=0.55
+  HRL - learned switch (full HRL)    reward=  146.9  delivered= 34.3  on-time=0.49  wasted=  8.5  crashes=1.14  coop_share=0.50
+Load sweep: cooperation vs competition at fixed demand levels ...
+  rate 0.05: always cooperate=  61.8  always compete=  47.9  learned switch (full HRL)=  64.6
+  rate 0.10: always cooperate=  88.0  always compete= 113.5  learned switch (full HRL)= 101.7
+  rate 0.20: always cooperate= 154.7  always compete= 165.8  learned switch (full HRL)= 168.1
+  rate 0.30: always cooperate= 159.6  always compete= 168.0  learned switch (full HRL)= 160.6
+  rate 0.45: always cooperate= 131.0  always compete= 166.8  learned switch (full HRL)= 176.6
+  rate 0.60: always cooperate=  99.4  always compete= 160.5  learned switch (full HRL)= 154.7
+  rate 0.80: always cooperate= 107.7  always compete= 155.1  learned switch (full HRL)= 153.0
+Done. Results in week5-rl-multi-agent-drone-hrl\outputs

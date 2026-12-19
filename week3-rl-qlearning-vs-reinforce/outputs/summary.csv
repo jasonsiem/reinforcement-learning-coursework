@@ -1,0 +1,3 @@
+method,seeds,mean_reward_per_episode,cumulative_reward_total,final100_avg_reward,final100_avg_reward_sd,episodes_to_avg195,seeds_reaching_195,episodes_to_avg475,seeds_reaching_475,successful_episodes,successful_episodes_last100,reward_sd_last100,train_time_s,test_final_avg,test_final_avg_sd,test_final_success_rate,test_best_avg,test_best_success_rate
+Q-Learning,5,247.1806,247180.6,432.31000000000006,63.634765340967505,542.6,5,640.6,5,369.2,77.4,115.34513149537682,63.12524292010348,418.918,162.16399999999996,0.8,500.0,1.0
+REINFORCE,5,389.3994,389399.4,460.43999999999994,77.21736695847639,196.0,5,351.0,5,671.6,85.2,36.97077414616884,43.2547687004786,500.0,0.0,1.0,500.0,1.0

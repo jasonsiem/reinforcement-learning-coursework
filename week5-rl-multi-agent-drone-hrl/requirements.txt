@@ -1,0 +1,4 @@
+numpy>=1.24        # environment + all three HRL levels (tabular / linear RL, no deep-learning framework needed)
+gymnasium>=0.29    # environment API + registry (gym.make("DroneDelivery-v0"))
+matplotlib>=3.8    # charts + demo GIF (Pillow ships with matplotlib)
+python-pptx>=1.0   # build_deck.py only

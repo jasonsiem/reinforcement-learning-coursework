@@ -1,0 +1,87 @@
+
+policy                          normal $  stress $   fill  worst stressFill     B
+Legacy min/max                   144,784   277,463  0.819  0.802      0.688  0.00
+Tuned base-stock                  35,930   115,398  0.990  0.986      0.893  0.00
+Base-stock + 15% B                48,653   112,117  0.993  0.990      0.915  0.15
+PPO v1 (assignment defaults)      31,760    65,978  0.994  0.989      0.957  0.02
+PPO v2 cost-only                  35,979    48,561  0.997  0.994      0.987  0.02
+PPO v2 + fairness                 36,864    48,347  0.998  0.996      0.992  0.14
+PPO v3 final                      34,931    46,341  0.997  0.996      0.991  0.14
+{
+ "test_normal": {
+  "Legacy min/max": {
+   "mean": 108853.6815,
+   "ci95": 2289.4339825112424,
+   "share_years_better": 0.0
+  },
+  "Base-stock + 15% B": {
+   "mean": 12722.6245,
+   "ci95": 243.6491684325365,
+   "share_years_better": 0.0
+  },
+  "PPO v1 (assignment defaults)": {
+   "mean": -4170.508000000001,
+   "ci95": 576.0773636944946,
+   "share_years_better": 0.92
+  },
+  "PPO v2 cost-only": {
+   "mean": 48.39749999999971,
+   "ci95": 688.6860061487658,
+   "share_years_better": 0.365
+  },
+  "PPO v2 + fairness": {
+   "mean": 933.8654999999999,
+   "ci95": 657.8708177755226,
+   "share_years_better": 0.3
+  },
+  "PPO v3 final": {
+   "mean": -999.602,
+   "ci95": 691.745116776379,
+   "share_years_better": 0.49
+  }
+ },
+ "test_stress": {
+  "Legacy min/max": {
+   "mean": 162064.61549999999,
+   "ci95": 2203.2085782810705,
+   "share_years_better": 0.0
+  },
+  "Base-stock + 15% B": {
+   "mean": -3281.204,
+   "ci95": 619.8731315654535,
+   "share_years_better": 0.785
+  },
+  "PPO v1 (assignment defaults)": {
+   "mean": -49420.4105,
+   "ci95": 1614.8735426911135,
+   "share_years_better": 1.0
+  },
+  "PPO v2 cost-only": {
+   "mean": -66837.0105,
+   "ci95": 2202.5627037018785,
+   "share_years_better": 1.0
+  },
+  "PPO v2 + fairness": {
+   "mean": -67051.506,
+   "ci95": 2409.754978012282,
+   "share_years_better": 1.0
+  },
+  "PPO v3 final": {
+   "mean": -69057.4475,
+   "ci95": 2274.9161020228107,
+   "share_years_better": 1.0
+  }
+ }
+}
+{
+ "test_normal": {
+  "mean": -13722.226499999999,
+  "ci95": 522.5499398362429,
+  "share_years_better": 1.0
+ },
+ "test_stress": {
+  "mean": -65776.2435,
+  "ci95": 1949.1632206080494,
+  "share_years_better": 1.0
+ }
+}

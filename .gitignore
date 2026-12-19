@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+*.zip
+week4-rl-sagemaker-dynamic-pricing/data/raw/
+.env

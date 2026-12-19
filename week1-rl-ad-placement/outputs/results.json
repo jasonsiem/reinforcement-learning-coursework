@@ -1,0 +1,584 @@
+{
+  "config": {
+    "episodes": 30000,
+    "alpha": 0.1,
+    "alpha_end": 0.01,
+    "gamma": 0.95,
+    "eps_start": 1.0,
+    "eps_end": 0.01,
+    "eps_decay": 0.9995,
+    "test_episodes": 5000,
+    "seed": 42,
+    "out": "week1-rl-ad-placement\\outputs",
+    "backend": "built-in Discrete space (gymnasium not installed)"
+  },
+  "environment": {
+    "segments": [
+      "Tech Enthusiast",
+      "Bargain Hunter",
+      "Business Professional",
+      "Fitness Fan"
+    ],
+    "engagement": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "ads": [
+      "Smartphone",
+      "Flash Sale",
+      "SaaS Software",
+      "Running Shoes",
+      "Travel Package"
+    ],
+    "base_ctr": [
+      [
+        0.12,
+        0.04,
+        0.05,
+        0.02,
+        0.04
+      ],
+      [
+        0.03,
+        0.15,
+        0.01,
+        0.04,
+        0.05
+      ],
+      [
+        0.05,
+        0.02,
+        0.09,
+        0.02,
+        0.05
+      ],
+      [
+        0.02,
+        0.05,
+        0.01,
+        0.14,
+        0.05
+      ]
+    ],
+    "revenue_per_click": [
+      1.5,
+      0.8,
+      2.5,
+      1.0,
+      3.0
+    ],
+    "cost_per_impression": 0.1,
+    "bounce_penalty": 1.0
+  },
+  "evaluation": {
+    "Random ads": {
+      "avg_reward": -1.1510000000000002,
+      "std_reward": 0.9082659302208798,
+      "ctr": 0.043050568521843205,
+      "avg_session_length": 5.3472,
+      "bounce_rate": 0.9996,
+      "revenue_per_session": 0.3833199999999984,
+      "roi": -0.28313883901855486
+    },
+    "Single best ad (Travel Package)": {
+      "avg_reward": -0.9693600000000002,
+      "std_reward": 1.242074551063663,
+      "ctr": 0.03564634477760667,
+      "avg_session_length": 4.4156,
+      "bounce_rate": 1.0,
+      "revenue_per_session": 0.4722,
+      "roi": 0.06939034332819993
+    },
+    "Myopic (CTR x revenue)": {
+      "avg_reward": 0.12668000000000018,
+      "std_reward": 3.2527318022855813,
+      "ctr": 0.09572106621428958,
+      "avg_session_length": 11.0822,
+      "bounce_rate": 0.8568,
+      "revenue_per_session": 2.0917,
+      "roi": 0.8874411217989207
+    },
+    "Q-learning (learned)": {
+      "avg_reward": 0.8163400000000003,
+      "std_reward": 3.4954740743424217,
+      "ctr": 0.1388591336903957,
+      "avg_session_length": 19.231,
+      "bounce_rate": 0.6484,
+      "revenue_per_session": 3.3878399999997053,
+      "roi": 0.7616556601319253
+    },
+    "Optimal (value iteration)": {
+      "avg_reward": 0.8163400000000003,
+      "std_reward": 3.4954740743424217,
+      "ctr": 0.1388591336903957,
+      "avg_session_length": 19.231,
+      "bounce_rate": 0.6484,
+      "revenue_per_session": 3.3878399999997053,
+      "roi": 0.7616556601319253
+    }
+  },
+  "policy_agreement_with_optimal": 1.0,
+  "mean_abs_value_error": 0.08765678801021315,
+  "policy": [
+    {
+      "segment": "Tech Enthusiast",
+      "engagement": "Low",
+      "q_learning": "Smartphone",
+      "optimal": "Smartphone",
+      "myopic": "Smartphone",
+      "max_q": -0.43408980346913134
+    },
+    {
+      "segment": "Tech Enthusiast",
+      "engagement": "Medium",
+      "q_learning": "Smartphone",
+      "optimal": "Smartphone",
+      "myopic": "Smartphone",
+      "max_q": 0.9902165036286654
+    },
+    {
+      "segment": "Tech Enthusiast",
+      "engagement": "High",
+      "q_learning": "Smartphone",
+      "optimal": "Smartphone",
+      "myopic": "Smartphone",
+      "max_q": 1.582318400865291
+    },
+    {
+      "segment": "Bargain Hunter",
+      "engagement": "Low",
+      "q_learning": "Flash Sale",
+      "optimal": "Flash Sale",
+      "myopic": "Travel Package",
+      "max_q": -0.6143203829189209
+    },
+    {
+      "segment": "Bargain Hunter",
+      "engagement": "Medium",
+      "q_learning": "Flash Sale",
+      "optimal": "Flash Sale",
+      "myopic": "Travel Package",
+      "max_q": 0.10500627336008818
+    },
+    {
+      "segment": "Bargain Hunter",
+      "engagement": "High",
+      "q_learning": "Flash Sale",
+      "optimal": "Flash Sale",
+      "myopic": "Travel Package",
+      "max_q": 0.6325264288104337
+    },
+    {
+      "segment": "Business Professional",
+      "engagement": "Low",
+      "q_learning": "SaaS Software",
+      "optimal": "SaaS Software",
+      "myopic": "SaaS Software",
+      "max_q": -0.4661321716077339
+    },
+    {
+      "segment": "Business Professional",
+      "engagement": "Medium",
+      "q_learning": "SaaS Software",
+      "optimal": "SaaS Software",
+      "myopic": "SaaS Software",
+      "max_q": 1.2704350958078026
+    },
+    {
+      "segment": "Business Professional",
+      "engagement": "High",
+      "q_learning": "SaaS Software",
+      "optimal": "SaaS Software",
+      "myopic": "SaaS Software",
+      "max_q": 2.447860104346005
+    },
+    {
+      "segment": "Fitness Fan",
+      "engagement": "Low",
+      "q_learning": "Running Shoes",
+      "optimal": "Running Shoes",
+      "myopic": "Travel Package",
+      "max_q": -0.6183298539174246
+    },
+    {
+      "segment": "Fitness Fan",
+      "engagement": "Medium",
+      "q_learning": "Running Shoes",
+      "optimal": "Running Shoes",
+      "myopic": "Travel Package",
+      "max_q": 0.33788144703073153
+    },
+    {
+      "segment": "Fitness Fan",
+      "engagement": "High",
+      "q_learning": "Running Shoes",
+      "optimal": "Running Shoes",
+      "myopic": "Travel Package",
+      "max_q": 0.9981851746514642
+    }
+  ],
+  "learning_curve_500": [
+    {
+      "episode": 500,
+      "reward": -1.0908000000000002,
+      "ctr": 0.0300756767896706,
+      "steps": 5.688
+    },
+    {
+      "episode": 1000,
+      "reward": -1.0742,
+      "ctr": 0.034465459556524185,
+      "steps": 6.56
+    },
+    {
+      "episode": 1500,
+      "reward": -1.0188000000000001,
+      "ctr": 0.03939756450474701,
+      "steps": 7.69
+    },
+    {
+      "episode": 2000,
+      "reward": -0.8368000000000001,
+      "ctr": 0.05286255950366581,
+      "steps": 9.14
+    },
+    {
+      "episode": 2500,
+      "reward": -0.6908,
+      "ctr": 0.051262929550324285,
+      "steps": 10.066
+    },
+    {
+      "episode": 3000,
+      "reward": -0.743,
+      "ctr": 0.052868844683111815,
+      "steps": 10.606
+    },
+    {
+      "episode": 3500,
+      "reward": -0.5498,
+      "ctr": 0.06687794531986213,
+      "steps": 11.268
+    },
+    {
+      "episode": 4000,
+      "reward": -0.371,
+      "ctr": 0.06891624281370465,
+      "steps": 12.382
+    },
+    {
+      "episode": 4500,
+      "reward": -0.1659999999999999,
+      "ctr": 0.07207447544380881,
+      "steps": 13.896
+    },
+    {
+      "episode": 5000,
+      "reward": -0.1579999999999998,
+      "ctr": 0.06824835508701031,
+      "steps": 11.73
+    },
+    {
+      "episode": 5500,
+      "reward": -0.22339999999999996,
+      "ctr": 0.07231983939496618,
+      "steps": 13.54
+    },
+    {
+      "episode": 6000,
+      "reward": 0.21780000000000013,
+      "ctr": 0.08506591465019381,
+      "steps": 15.384
+    },
+    {
+      "episode": 6500,
+      "reward": 1.0658141036401503e-17,
+      "ctr": 0.07849988300108575,
+      "steps": 14.28
+    },
+    {
+      "episode": 7000,
+      "reward": 0.14880000000000027,
+      "ctr": 0.07829867336360638,
+      "steps": 12.688
+    },
+    {
+      "episode": 7500,
+      "reward": 0.3302000000000004,
+      "ctr": 0.08835241209036086,
+      "steps": 15.994
+    },
+    {
+      "episode": 8000,
+      "reward": 0.3368000000000001,
+      "ctr": 0.09231662844342381,
+      "steps": 15.532
+    },
+    {
+      "episode": 8500,
+      "reward": 0.14140000000000025,
+      "ctr": 0.08042861407130428,
+      "steps": 15.45
+    },
+    {
+      "episode": 9000,
+      "reward": 0.059200000000000044,
+      "ctr": 0.07845252379497117,
+      "steps": 14.026
+    },
+    {
+      "episode": 9500,
+      "reward": 0.10500000000000015,
+      "ctr": 0.08602721990809138,
+      "steps": 14.364
+    },
+    {
+      "episode": 10000,
+      "reward": 0.4856000000000002,
+      "ctr": 0.0920937242167414,
+      "steps": 15.526
+    },
+    {
+      "episode": 10500,
+      "reward": 0.5628000000000003,
+      "ctr": 0.09214393679831485,
+      "steps": 15.044
+    },
+    {
+      "episode": 11000,
+      "reward": 0.41160000000000024,
+      "ctr": 0.09695882823034134,
+      "steps": 15.064
+    },
+    {
+      "episode": 11500,
+      "reward": 0.5774000000000002,
+      "ctr": 0.09661623494871728,
+      "steps": 16.542
+    },
+    {
+      "episode": 12000,
+      "reward": 0.3462000000000001,
+      "ctr": 0.0911368424885185,
+      "steps": 17.242
+    },
+    {
+      "episode": 12500,
+      "reward": 0.5722000000000002,
+      "ctr": 0.10185799583374786,
+      "steps": 17.692
+    },
+    {
+      "episode": 13000,
+      "reward": 0.6810000000000003,
+      "ctr": 0.09855319959372497,
+      "steps": 17.826
+    },
+    {
+      "episode": 13500,
+      "reward": 0.5668000000000002,
+      "ctr": 0.09689776061055645,
+      "steps": 16.846
+    },
+    {
+      "episode": 14000,
+      "reward": 0.5344000000000003,
+      "ctr": 0.09210773129233482,
+      "steps": 16.568
+    },
+    {
+      "episode": 14500,
+      "reward": 0.5780000000000002,
+      "ctr": 0.09885745607459986,
+      "steps": 18.074
+    },
+    {
+      "episode": 15000,
+      "reward": 0.22880000000000014,
+      "ctr": 0.09030742996822122,
+      "steps": 16.036
+    },
+    {
+      "episode": 15500,
+      "reward": 0.7250000000000002,
+      "ctr": 0.10215733390700676,
+      "steps": 18.038
+    },
+    {
+      "episode": 16000,
+      "reward": 0.6964000000000004,
+      "ctr": 0.0978925339123365,
+      "steps": 17.57
+    },
+    {
+      "episode": 16500,
+      "reward": 0.6058000000000002,
+      "ctr": 0.10119002192865778,
+      "steps": 17.194
+    },
+    {
+      "episode": 17000,
+      "reward": -0.15240000000000004,
+      "ctr": 0.07726314256408208,
+      "steps": 14.56
+    },
+    {
+      "episode": 17500,
+      "reward": 0.463,
+      "ctr": 0.09735575834075091,
+      "steps": 15.332
+    },
+    {
+      "episode": 18000,
+      "reward": 0.5506000000000002,
+      "ctr": 0.09867204630480256,
+      "steps": 17.144
+    },
+    {
+      "episode": 18500,
+      "reward": 0.6220000000000004,
+      "ctr": 0.09566323401421582,
+      "steps": 17.418
+    },
+    {
+      "episode": 19000,
+      "reward": 0.5626000000000003,
+      "ctr": 0.08480568702476175,
+      "steps": 17.636
+    },
+    {
+      "episode": 19500,
+      "reward": 0.6138000000000005,
+      "ctr": 0.09021095847604732,
+      "steps": 17.24
+    },
+    {
+      "episode": 20000,
+      "reward": 0.6702000000000002,
+      "ctr": 0.09693836536250094,
+      "steps": 18.62
+    },
+    {
+      "episode": 20500,
+      "reward": 0.7508000000000004,
+      "ctr": 0.1071550536783325,
+      "steps": 19.192
+    },
+    {
+      "episode": 21000,
+      "reward": 0.8214000000000004,
+      "ctr": 0.0981019110463724,
+      "steps": 18.522
+    },
+    {
+      "episode": 21500,
+      "reward": 0.8302000000000003,
+      "ctr": 0.099442356992192,
+      "steps": 18.978
+    },
+    {
+      "episode": 22000,
+      "reward": 0.5778000000000002,
+      "ctr": 0.09560872550276664,
+      "steps": 18.874
+    },
+    {
+      "episode": 22500,
+      "reward": 0.6720000000000003,
+      "ctr": 0.09586715687418476,
+      "steps": 19.1
+    },
+    {
+      "episode": 23000,
+      "reward": 0.6788000000000001,
+      "ctr": 0.09868989316434114,
+      "steps": 19.022
+    },
+    {
+      "episode": 23500,
+      "reward": 0.5582000000000003,
+      "ctr": 0.10030939666706062,
+      "steps": 18.528
+    },
+    {
+      "episode": 24000,
+      "reward": 0.7102000000000003,
+      "ctr": 0.09726068844774526,
+      "steps": 17.96
+    },
+    {
+      "episode": 24500,
+      "reward": 0.6910000000000003,
+      "ctr": 0.10163482577849109,
+      "steps": 18.03
+    },
+    {
+      "episode": 25000,
+      "reward": 0.5338,
+      "ctr": 0.0943922772828777,
+      "steps": 18.264
+    },
+    {
+      "episode": 25500,
+      "reward": 0.6900000000000005,
+      "ctr": 0.10322966730165366,
+      "steps": 18.952
+    },
+    {
+      "episode": 26000,
+      "reward": 0.7950000000000004,
+      "ctr": 0.10294908326598508,
+      "steps": 19.412
+    },
+    {
+      "episode": 26500,
+      "reward": 0.6114000000000003,
+      "ctr": 0.09530218503917036,
+      "steps": 18.364
+    },
+    {
+      "episode": 27000,
+      "reward": 0.8498000000000002,
+      "ctr": 0.10653534980810571,
+      "steps": 19.652
+    },
+    {
+      "episode": 27500,
+      "reward": 0.7066000000000003,
+      "ctr": 0.10418475095498203,
+      "steps": 18.784
+    },
+    {
+      "episode": 28000,
+      "reward": 0.5928000000000004,
+      "ctr": 0.09254502346861146,
+      "steps": 18.55
+    },
+    {
+      "episode": 28500,
+      "reward": 0.7516000000000004,
+      "ctr": 0.10117141535413435,
+      "steps": 19.528
+    },
+    {
+      "episode": 29000,
+      "reward": 0.6614000000000002,
+      "ctr": 0.09595304059817668,
+      "steps": 18.608
+    },
+    {
+      "episode": 29500,
+      "reward": 0.9448000000000002,
+      "ctr": 0.10517591720883135,
+      "steps": 19.338
+    },
+    {
+      "episode": 30000,
+      "reward": 0.8454000000000004,
+      "ctr": 0.10358107754342387,
+      "steps": 19.16
+    }
+  ],
+  "optimal_avg_reward": 0.8163400000000003
+}

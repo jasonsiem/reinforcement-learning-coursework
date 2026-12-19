@@ -1,0 +1,51 @@
+regime,hospital_stock,pharmacy_stock,action,seed_agreement,base_stock_action
+Normal,0-9,0-9,Both large / Standard,10/10,Both std / Standard
+Normal,0-9,10-19,Both large / Standard,10/10,Both std / Standard
+Normal,0-9,20-29,Hosp 15 / Express,5/10,Hosp 15 / Standard
+Normal,0-9,30-44,Hosp 15 / Express,6/10,Hosp 15 / Standard
+Normal,0-9,45-60,Hosp 15 / Express,4/10,Hosp 15 / Standard
+Normal,10-19,0-9,Both large / Standard,10/10,Both std / Standard
+Normal,10-19,10-19,Both large / Standard,10/10,Both std / Standard
+Normal,10-19,20-29,Hosp 15 / Standard,7/10,Hosp 15 / Standard
+Normal,10-19,30-44,Hosp 15 / Standard,6/10,Hosp 15 / Standard
+Normal,10-19,45-60,Hold (no shipment),3/10,Hosp 15 / Standard
+Normal,20-29,0-9,Both large / Standard,10/10,Pharm 10 / Standard
+Normal,20-29,10-19,Both large / Standard,10/10,Pharm 10 / Standard
+Normal,20-29,20-29,Hold (no shipment),4/10,Hold (no shipment)
+Normal,20-29,30-44,Hold (no shipment),4/10,Hold (no shipment)
+Normal,20-29,45-60,Hold (no shipment),4/10,Hold (no shipment)
+Normal,30-44,0-9,Pharm 10 / Standard,7/10,Pharm 10 / Standard
+Normal,30-44,10-19,Pharm 10 / Standard,5/10,Pharm 10 / Standard
+Normal,30-44,20-29,Hold (no shipment),6/10,Hold (no shipment)
+Normal,30-44,30-44,Hold (no shipment),5/10,Hold (no shipment)
+Normal,30-44,45-60,Hold (no shipment),4/10,Hold (no shipment)
+Normal,45-60,0-9,Pharm 10 / Standard,6/10,Pharm 10 / Standard
+Normal,45-60,10-19,Pharm 10 / Standard,4/10,Pharm 10 / Standard
+Normal,45-60,20-29,Pharm 10 / Standard,5/10,Hold (no shipment)
+Normal,45-60,30-44,Hold (no shipment),6/10,Hold (no shipment)
+Normal,45-60,45-60,Hold (no shipment),4/10,Hold (no shipment)
+Surge,0-9,0-9,Both large / Express,9/10,Both large / Standard
+Surge,0-9,10-19,Both large / Express,8/10,Both large / Standard
+Surge,0-9,20-29,Hosp 15 / Express,5/10,Both large / Standard
+Surge,0-9,30-44,Hosp 15 / Standard,4/10,Both large / Standard
+Surge,0-9,45-60,Hold (no shipment),6/10,Both large / Standard
+Surge,10-19,0-9,Both large / Standard,5/10,Both large / Standard
+Surge,10-19,10-19,Both large / Standard,10/10,Both large / Standard
+Surge,10-19,20-29,Both large / Standard,6/10,Both large / Standard
+Surge,10-19,30-44,Hosp 15 / Express,4/10,Both large / Standard
+Surge,10-19,45-60,Hold (no shipment),5/10,Both large / Standard
+Surge,20-29,0-9,Both large / Standard,8/10,Both large / Standard
+Surge,20-29,10-19,Both large / Standard,10/10,Both large / Standard
+Surge,20-29,20-29,Both large / Standard,6/10,Hold (no shipment)
+Surge,20-29,30-44,Hold (no shipment),3/10,Hold (no shipment)
+Surge,20-29,45-60,Pharm 10 / Standard,3/10,Hold (no shipment)
+Surge,30-44,0-9,Pharm 10 / Express,8/10,Both large / Standard
+Surge,30-44,10-19,Both large / Standard,8/10,Both large / Standard
+Surge,30-44,20-29,Both large / Standard,9/10,Hold (no shipment)
+Surge,30-44,30-44,Hold (no shipment),4/10,Hold (no shipment)
+Surge,30-44,45-60,Hold (no shipment),4/10,Hold (no shipment)
+Surge,45-60,0-9,Pharm 10 / Standard,5/10,Both large / Standard
+Surge,45-60,10-19,Hold (no shipment),3/10,Both large / Standard
+Surge,45-60,20-29,Hosp 15 / Standard,3/10,Hold (no shipment)
+Surge,45-60,30-44,Hold (no shipment),6/10,Hold (no shipment)
+Surge,45-60,45-60,Hold (no shipment),2/10,Hold (no shipment)

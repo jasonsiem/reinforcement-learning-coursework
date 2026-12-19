@@ -1,0 +1,50 @@
+========================================================================
+Q-LEARNING FOR AD PLACEMENT OPTIMIZATION
+========================================================================
+Environment backend : built-in Discrete space (gymnasium not installed)
+States  (observation_space.n): 12  = 4 segments x 3 engagement levels
+Actions (action_space.n)     : 5  = ['Smartphone', 'Flash Sale', 'SaaS Software', 'Running Shoes', 'Travel Package']
+Hyper-parameters: episodes=30000, alpha=0.1->0.01, gamma=0.95, epsilon 1.0->0.01 (decay 0.9995), seed=42
+
+Training finished in 27.4s
+
+Progress (averages over blocks of episodes):
+       Episodes  Avg reward     CTR   Steps  Bounce  epsilon
+      1-3000         -0.909   0.043     8.3   97.8%    0.223
+   3001-6000         -0.208   0.072    13.0   86.8%    0.050
+   6001-9000          0.169   0.083    14.7   80.4%    0.011
+   9001-12000         0.415   0.092    15.6   76.4%    0.010
+  12001-15000         0.527   0.096    17.2   72.6%    0.010
+  15001-18000         0.481   0.096    16.6   72.3%    0.010
+  18001-21000         0.673   0.095    18.1   68.8%    0.010
+  21001-24000         0.671   0.098    18.7   67.7%    0.010
+  24001-27000         0.695   0.101    18.8   68.0%    0.010
+  27001-30000         0.750   0.100    19.0   66.2%    0.010
+
+TEST RESULTS (5000 sessions per policy, epsilon = 0):
+Policy                             Reward     CTR  Imp/sess  Bounce  Rev/sess      ROI
+Random ads                         -1.151   4.31%       5.3  100.0%      0.38   -28.3%
+Single best ad (Travel Package)    -0.969   3.56%       4.4  100.0%      0.47     6.9%
+Myopic (CTR x revenue)              0.127   9.57%      11.1   85.7%      2.09    88.7%
+Q-learning (learned)                0.816  13.89%      19.2   64.8%      3.39    76.2%
+Optimal (value iteration)           0.816  13.89%      19.2   64.8%      3.39    76.2%
+
+LEARNED POLICY (best ad per state):
+Segment                Engagement Q-learning      Optimal         Myopic         
+Tech Enthusiast        Low        Smartphone      Smartphone      Smartphone     
+Tech Enthusiast        Medium     Smartphone      Smartphone      Smartphone     
+Tech Enthusiast        High       Smartphone      Smartphone      Smartphone     
+Bargain Hunter         Low        Flash Sale      Flash Sale      Travel Package 
+Bargain Hunter         Medium     Flash Sale      Flash Sale      Travel Package 
+Bargain Hunter         High       Flash Sale      Flash Sale      Travel Package 
+Business Professional  Low        SaaS Software   SaaS Software   SaaS Software  
+Business Professional  Medium     SaaS Software   SaaS Software   SaaS Software  
+Business Professional  High       SaaS Software   SaaS Software   SaaS Software  
+Fitness Fan            Low        Running Shoes   Running Shoes   Travel Package 
+Fitness Fan            Medium     Running Shoes   Running Shoes   Travel Package 
+Fitness Fan            High       Running Shoes   Running Shoes   Travel Package 
+
+Policy agreement with optimal: 100% of states
+Mean |V_learned - V*| : 0.088
+
+Outputs written to: week1-rl-ad-placement\outputs

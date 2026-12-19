@@ -1,0 +1,724 @@
+{
+  "config": {
+    "n_drones": 4,
+    "episode_len": 240,
+    "battery_cap": 70.0,
+    "e_move": 1.0,
+    "e_carry": 0.5,
+    "e_hover": 0.4,
+    "charge_rate": 12.0,
+    "wind_prob": 0.1,
+    "crash_downtime": 15,
+    "max_open_orders": 14,
+    "pickup_patience": 35,
+    "deadline_buffer": 30,
+    "rates": {
+      "quiet": 0.06,
+      "normal": 0.25,
+      "rush": 0.6
+    },
+    "phase_len": [
+      30,
+      60
+    ],
+    "r_ontime": 10.0,
+    "r_late": 4.0,
+    "r_cancel": -3.0,
+    "r_crash": -25.0,
+    "r_lost": -5.0,
+    "energy_cost": 0.1,
+    "sync_steps": 2,
+    "coop_team_share": 0.5,
+    "segment_len": 20,
+    "n_candidates": 4,
+    "gamma": 0.97,
+    "gamma_high": 0.9
+  },
+  "layout": [
+    "............",
+    ".##......##.",
+    ".##......##.",
+    "............",
+    "....####....",
+    "....####....",
+    "............",
+    "..#......#..",
+    "..#..##..#..",
+    ".....##.....",
+    ".P........P.",
+    "............"
+  ],
+  "args": {
+    "quick": false,
+    "demo": false,
+    "seed": 0,
+    "nav_episodes": 4000,
+    "option_episodes": 1000,
+    "selector_episodes": 1600,
+    "eval_episodes": 150,
+    "sweep_episodes": 40,
+    "val_episodes": 40
+  },
+  "training_seconds": 111.5,
+  "nav_final": {
+    "episode": 4000,
+    "success_rate": 0.9766666666666667,
+    "path_ratio": 1.185897500273841
+  },
+  "selector_best_episode": 1200,
+  "selector_validation": [
+    {
+      "episode": 200,
+      "val_team_reward": 125.56050000000005
+    },
+    {
+      "episode": 400,
+      "val_team_reward": 125.56050000000005
+    },
+    {
+      "episode": 600,
+      "val_team_reward": 131.95050000000006
+    },
+    {
+      "episode": 800,
+      "val_team_reward": 125.68550000000005
+    },
+    {
+      "episode": 1000,
+      "val_team_reward": 125.68550000000005
+    },
+    {
+      "episode": 1200,
+      "val_team_reward": 141.28350000000006
+    },
+    {
+      "episode": 1400,
+      "val_team_reward": 141.28350000000006
+    },
+    {
+      "episode": 1600,
+      "val_team_reward": 132.82250000000005
+    }
+  ],
+  "nav_episodes_to_95pct": 750,
+  "episodes_to_converge_95pct": {
+    "cooperative": 539,
+    "competitive": 646,
+    "selector": 56
+  },
+  "option_weights": {
+    "cooperative": [
+      0.3628,
+      -0.2964,
+      -0.5218,
+      0.1806,
+      0.1033,
+      0.1115,
+      0.2236,
+      -0.6087,
+      -0.0787,
+      0.0253,
+      0.1808,
+      0.5301,
+      -0.4157,
+      -0.407,
+      0.0571,
+      -0.1442,
+      0.4354,
+      0.0447
+    ],
+    "competitive": [
+      0.3968,
+      -0.78,
+      -0.5545,
+      0.1888,
+      0.2392,
+      0.1479,
+      0.3387,
+      -0.8718,
+      0.0,
+      0.2632,
+      0.1722,
+      0.8426,
+      -0.6531,
+      -0.6744,
+      0.2183,
+      -0.3352,
+      0.6197,
+      0.2003
+    ]
+  },
+  "selector_policy": [
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "0-2",
+      "mean_battery": "<50%",
+      "q_coop": 3.355925567335209,
+      "q_comp": 4.531314072186018,
+      "visits": 176,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "0-2",
+      "mean_battery": ">=50%",
+      "q_coop": 5.382014449654128,
+      "q_comp": 5.0658282966083386,
+      "visits": 4200,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "3-7",
+      "mean_battery": "<50%",
+      "q_coop": 4.87693630104072,
+      "q_comp": 2.6613331566847584,
+      "visits": 48,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "3-7",
+      "mean_battery": ">=50%",
+      "q_coop": 5.204895291103787,
+      "q_comp": 7.1628097634802534,
+      "visits": 719,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "8+",
+      "mean_battery": "<50%",
+      "q_coop": 0.0,
+      "q_comp": 0.0,
+      "visits": 0,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "0-2",
+      "recent_arrivals": "8+",
+      "mean_battery": ">=50%",
+      "q_coop": 0.0,
+      "q_comp": 0.0,
+      "visits": 0,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "0-2",
+      "mean_battery": "<50%",
+      "q_coop": 2.4140224869945346,
+      "q_comp": 4.165706771434911,
+      "visits": 152,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "0-2",
+      "mean_battery": ">=50%",
+      "q_coop": 3.815704806231217,
+      "q_comp": 5.307106081433228,
+      "visits": 729,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "3-7",
+      "mean_battery": "<50%",
+      "q_coop": 5.477887439675956,
+      "q_comp": 4.39787726616398,
+      "visits": 363,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "3-7",
+      "mean_battery": ">=50%",
+      "q_coop": 6.887668030069692,
+      "q_comp": 6.302426231221259,
+      "visits": 4174,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "8+",
+      "mean_battery": "<50%",
+      "q_coop": 0.4928336587561023,
+      "q_comp": 0.0,
+      "visits": 2,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "3-5",
+      "recent_arrivals": "8+",
+      "mean_battery": ">=50%",
+      "q_coop": 6.889817002109428,
+      "q_comp": 2.3819232999046855,
+      "visits": 50,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "0-2",
+      "mean_battery": "<50%",
+      "q_coop": 1.6374341734191276,
+      "q_comp": 3.140328866773955,
+      "visits": 65,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "0-2",
+      "mean_battery": ">=50%",
+      "q_coop": 4.13850758688117,
+      "q_comp": 1.6445803018020242,
+      "visits": 99,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "3-7",
+      "mean_battery": "<50%",
+      "q_coop": 5.154625468858716,
+      "q_comp": 4.202633211398937,
+      "visits": 686,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "3-7",
+      "mean_battery": ">=50%",
+      "q_coop": 5.193291407853387,
+      "q_comp": 6.618380364133428,
+      "visits": 1649,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "8+",
+      "mean_battery": "<50%",
+      "q_coop": 6.319188601933055,
+      "q_comp": 3.9432290857957426,
+      "visits": 236,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "6-9",
+      "recent_arrivals": "8+",
+      "mean_battery": ">=50%",
+      "q_coop": 6.171645033061386,
+      "q_comp": 7.9070627371699835,
+      "visits": 995,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "0-2",
+      "mean_battery": "<50%",
+      "q_coop": 0.6426112180283727,
+      "q_comp": -0.4023865529012712,
+      "visits": 5,
+      "choice": "cooperative"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "0-2",
+      "mean_battery": ">=50%",
+      "q_coop": 0.49734104177245714,
+      "q_comp": 1.2478732591873838,
+      "visits": 6,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "3-7",
+      "mean_battery": "<50%",
+      "q_coop": 2.485434121114385,
+      "q_comp": 4.154463389381612,
+      "visits": 492,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "3-7",
+      "mean_battery": ">=50%",
+      "q_coop": 3.223402913719422,
+      "q_comp": 5.2053114511653265,
+      "visits": 574,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "8+",
+      "mean_battery": "<50%",
+      "q_coop": 3.0790994333018613,
+      "q_comp": 4.884928080003256,
+      "visits": 1450,
+      "choice": "competitive"
+    },
+    {
+      "open_orders": "10+",
+      "recent_arrivals": "8+",
+      "mean_battery": ">=50%",
+      "q_coop": 5.827711209244329,
+      "q_comp": 6.665589810593796,
+      "visits": 2330,
+      "choice": "competitive"
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "Random dispatch",
+      "team_reward": -49.32553333333331,
+      "team_reward_ci95": 11.43444257312661,
+      "delivered": 25.19333333333333,
+      "delivered_ci95": 0.5721638549045712,
+      "ontime": 21.293333333333333,
+      "ontime_ci95": 0.5401914454599851,
+      "ontime_rate": 0.3556102941960129,
+      "ontime_rate_ci95": 0.013849875495481157,
+      "cancelled": 26.486666666666668,
+      "cancelled_ci95": 1.9678015342263824,
+      "crashes": 3.9133333333333336,
+      "crashes_ci95": 0.26453896140966404,
+      "energy_per_delivery": 37.05007375451296,
+      "energy_per_delivery_ci95": 0.7066764089201298,
+      "wasted_trips": 18.606666666666666,
+      "wasted_trips_ci95": 0.8189155666512291,
+      "races_lost": 12.186666666666667,
+      "races_lost_ci95": 0.8021670548467329,
+      "mean_delivery_time": 27.817484470119336,
+      "mean_delivery_time_ci95": 0.4006704648490874,
+      "fairness": 0.9529364696948174,
+      "fairness_ci95": 0.0064727212355332455,
+      "coop_share": 0.0,
+      "coop_share_ci95": 0.0
+    },
+    {
+      "strategy": "Greedy nearest (rule)",
+      "team_reward": 16.79333333333337,
+      "team_reward_ci95": 10.137157804781847,
+      "delivered": 30.453333333333333,
+      "delivered_ci95": 0.8727490024141047,
+      "ontime": 26.44,
+      "ontime_ci95": 0.7803940183152497,
+      "ontime_rate": 0.42421318738485564,
+      "ontime_rate_ci95": 0.01479500359833861,
+      "cancelled": 23.273333333333333,
+      "cancelled_ci95": 1.8548129114319893,
+      "crashes": 3.8866666666666667,
+      "crashes_ci95": 0.22897383813035962,
+      "energy_per_delivery": 29.609742264831524,
+      "energy_per_delivery_ci95": 0.7342627138298081,
+      "wasted_trips": 4.433333333333334,
+      "wasted_trips_ci95": 0.3838205908050348,
+      "races_lost": 0.06666666666666667,
+      "races_lost_ci95": 0.04398895484264371,
+      "mean_delivery_time": 27.065321001782106,
+      "mean_delivery_time_ci95": 0.31566387745129837,
+      "fairness": 0.9664652485461563,
+      "fairness_ci95": 0.004604138803444313,
+      "coop_share": 1.0,
+      "coop_share_ci95": 0.0
+    },
+    {
+      "strategy": "HRL - always cooperate",
+      "team_reward": 129.6506666666667,
+      "team_reward_ci95": 8.248858829810084,
+      "delivered": 32.4,
+      "delivered_ci95": 0.975022023682884,
+      "ontime": 30.666666666666668,
+      "ontime_ci95": 0.9144177439061265,
+      "ontime_rate": 0.46329256245227945,
+      "ontime_rate_ci95": 0.011228669115111535,
+      "cancelled": 25.866666666666667,
+      "cancelled_ci95": 1.772031428531589,
+      "crashes": 1.0866666666666667,
+      "crashes_ci95": 0.15453692796126015,
+      "energy_per_delivery": 23.993500240694782,
+      "energy_per_delivery_ci95": 0.4277317405221257,
+      "wasted_trips": 0.9933333333333333,
+      "wasted_trips_ci95": 0.1728524598010085,
+      "races_lost": 0.08666666666666667,
+      "races_lost_ci95": 0.045024732627170015,
+      "mean_delivery_time": 21.708647894437927,
+      "mean_delivery_time_ci95": 0.25557775367282826,
+      "fairness": 0.9708424065412108,
+      "fairness_ci95": 0.004119665147964735,
+      "coop_share": 1.0,
+      "coop_share_ci95": 0.0
+    },
+    {
+      "strategy": "HRL - always compete",
+      "team_reward": 147.09006666666673,
+      "team_reward_ci95": 9.55896177822732,
+      "delivered": 34.42666666666667,
+      "delivered_ci95": 1.2425495422152226,
+      "ontime": 33.13333333333333,
+      "ontime_ci95": 1.2056316248401975,
+      "ontime_rate": 0.5019848795962389,
+      "ontime_rate_ci95": 0.010862761136576105,
+      "cancelled": 23.80666666666667,
+      "cancelled_ci95": 1.7399478999777656,
+      "crashes": 1.16,
+      "crashes_ci95": 0.16639362380946104,
+      "energy_per_delivery": 25.546661646943527,
+      "energy_per_delivery_ci95": 0.6342669860094322,
+      "wasted_trips": 19.62,
+      "wasted_trips_ci95": 0.8894302531895849,
+      "races_lost": 18.926666666666666,
+      "races_lost_ci95": 0.896395555280104,
+      "mean_delivery_time": 20.369939756929057,
+      "mean_delivery_time_ci95": 0.2775446463471892,
+      "fairness": 0.9608929579776154,
+      "fairness_ci95": 0.006147059302154768,
+      "coop_share": 0.0,
+      "coop_share_ci95": 0.0
+    },
+    {
+      "strategy": "HRL - threshold rule switch",
+      "team_reward": 146.16780000000008,
+      "team_reward_ci95": 8.587875827335912,
+      "delivered": 34.08,
+      "delivered_ci95": 1.0595318392573203,
+      "ontime": 32.6,
+      "ontime_ci95": 0.9930666666666667,
+      "ontime_rate": 0.4926626223743913,
+      "ontime_rate_ci95": 0.010734653301065216,
+      "cancelled": 24.453333333333333,
+      "cancelled_ci95": 1.7252539739262007,
+      "crashes": 1.14,
+      "crashes_ci95": 0.1733784679698017,
+      "energy_per_delivery": 23.97133518561921,
+      "energy_per_delivery_ci95": 0.41505036772293397,
+      "wasted_trips": 7.173333333333333,
+      "wasted_trips_ci95": 0.6563959506047935,
+      "races_lost": 6.38,
+      "races_lost_ci95": 0.6152915603011126,
+      "mean_delivery_time": 21.31265019960034,
+      "mean_delivery_time_ci95": 0.23494566287207125,
+      "fairness": 0.9645848331060104,
+      "fairness_ci95": 0.006400622449649456,
+      "coop_share": 0.5483333333333333,
+      "coop_share_ci95": 0.032603813607128766
+    },
+    {
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 146.8921333333334,
+      "team_reward_ci95": 8.62964407283419,
+      "delivered": 34.26,
+      "delivered_ci95": 1.0616101769586717,
+      "ontime": 32.79333333333334,
+      "ontime_ci95": 1.0028692913465473,
+      "ontime_rate": 0.4932812324779837,
+      "ontime_rate_ci95": 0.011386454839447353,
+      "cancelled": 24.7,
+      "cancelled_ci95": 1.661959806974886,
+      "crashes": 1.14,
+      "crashes_ci95": 0.16838264571438996,
+      "energy_per_delivery": 24.023029468402758,
+      "energy_per_delivery_ci95": 0.44600303444394374,
+      "wasted_trips": 8.526666666666667,
+      "wasted_trips_ci95": 0.7288569019539611,
+      "races_lost": 7.693333333333333,
+      "races_lost_ci95": 0.7031631335720145,
+      "mean_delivery_time": 21.065899286392685,
+      "mean_delivery_time_ci95": 0.233948305885592,
+      "fairness": 0.9681736569887767,
+      "fairness_ci95": 0.004264988470086438,
+      "coop_share": 0.5044444444444444,
+      "coop_share_ci95": 0.028134101914491234
+    }
+  ],
+  "load_sweep": [
+    {
+      "rate": 0.05,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 61.774,
+      "ci95": 8.461919051182182,
+      "delivered": 11.075,
+      "wasted_trips": 0.15,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.05,
+      "strategy": "HRL - always compete",
+      "team_reward": 47.93575,
+      "ci95": 9.656219556233037,
+      "delivered": 10.9,
+      "wasted_trips": 15.1,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.05,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 64.55099999999999,
+      "ci95": 7.934674465871925,
+      "delivered": 11.175,
+      "wasted_trips": 1.425,
+      "coop_share": 0.9291666666666666
+    },
+    {
+      "rate": 0.1,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 88.00125000000003,
+      "ci95": 9.731919079905953,
+      "delivered": 17.125,
+      "wasted_trips": 0.225,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.1,
+      "strategy": "HRL - always compete",
+      "team_reward": 113.50475000000002,
+      "ci95": 11.044743890095319,
+      "delivered": 20.825,
+      "wasted_trips": 22.525,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.1,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 101.70274999999998,
+      "ci95": 10.779905963856896,
+      "delivered": 19.075,
+      "wasted_trips": 4.075,
+      "coop_share": 0.8208333333333334
+    },
+    {
+      "rate": 0.2,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 154.6947500000001,
+      "ci95": 15.871023859770295,
+      "delivered": 31.0,
+      "wasted_trips": 0.75,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.2,
+      "strategy": "HRL - always compete",
+      "team_reward": 165.79100000000008,
+      "ci95": 14.945625994824052,
+      "delivered": 32.85,
+      "wasted_trips": 24.575,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.2,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 168.1487500000001,
+      "ci95": 13.805137007043353,
+      "delivered": 32.1,
+      "wasted_trips": 6.5,
+      "coop_share": 0.7020833333333334
+    },
+    {
+      "rate": 0.3,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 159.5505000000001,
+      "ci95": 14.163146273875387,
+      "delivered": 37.4,
+      "wasted_trips": 1.175,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.3,
+      "strategy": "HRL - always compete",
+      "team_reward": 168.03325000000012,
+      "ci95": 18.110459001253346,
+      "delivered": 39.8,
+      "wasted_trips": 19.8,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.3,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 160.59375000000006,
+      "ci95": 17.072560081696533,
+      "delivered": 38.925,
+      "wasted_trips": 9.0,
+      "coop_share": 0.4604166666666667
+    },
+    {
+      "rate": 0.45,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 131.04700000000005,
+      "ci95": 14.862541703431495,
+      "delivered": 41.8,
+      "wasted_trips": 1.225,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.45,
+      "strategy": "HRL - always compete",
+      "team_reward": 166.8010000000001,
+      "ci95": 16.62063346561618,
+      "delivered": 46.275,
+      "wasted_trips": 17.125,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.45,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 176.57625000000013,
+      "ci95": 20.38424621983208,
+      "delivered": 46.325,
+      "wasted_trips": 10.025,
+      "coop_share": 0.2375
+    },
+    {
+      "rate": 0.6,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 99.42100000000008,
+      "ci95": 21.596470176224646,
+      "delivered": 42.55,
+      "wasted_trips": 1.3,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.6,
+      "strategy": "HRL - always compete",
+      "team_reward": 160.4740000000001,
+      "ci95": 15.42610195653978,
+      "delivered": 48.725,
+      "wasted_trips": 15.35,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.6,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 154.66600000000008,
+      "ci95": 19.55443374864024,
+      "delivered": 47.8,
+      "wasted_trips": 11.4,
+      "coop_share": 0.11666666666666665
+    },
+    {
+      "rate": 0.8,
+      "strategy": "HRL - always cooperate",
+      "team_reward": 107.71525000000008,
+      "ci95": 19.03921145538854,
+      "delivered": 44.325,
+      "wasted_trips": 1.2,
+      "coop_share": 1.0
+    },
+    {
+      "rate": 0.8,
+      "strategy": "HRL - always compete",
+      "team_reward": 155.07700000000008,
+      "ci95": 17.476858021762382,
+      "delivered": 50.275,
+      "wasted_trips": 14.225,
+      "coop_share": 0.0
+    },
+    {
+      "rate": 0.8,
+      "strategy": "HRL - learned switch (full HRL)",
+      "team_reward": 153.01550000000015,
+      "ci95": 22.11205835709083,
+      "delivered": 49.9,
+      "wasted_trips": 10.575,
+      "coop_share": 0.09166666666666665
+    }
+  ]
+}

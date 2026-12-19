@@ -1,0 +1,189 @@
+SPEAKING NOTES
+Week 1 Assignment: Q-Learning for Ad Placement Optimization
+Deck: Week1_QLearning_Ad_Placement.pptx (7 slides)
+Target length: about 4 minutes (3-5 minutes allowed)
+
+HOW TO USE THESE NOTES
+- Each slide has three parts: TIME (rough start time and length),
+  POINT TO (what to show on screen while talking), and SAY (the script).
+- The SAY sections add up to about 600 words, which is about 4 minutes
+  at a relaxed pace. Reading them word for word is fine, but it sounds
+  more natural if you glance at them and say them in your own words.
+- Numbers to get right: +62% revenue per user, 13.9% CTR vs 4.3% random,
+  $3.39 vs $2.09 per session, 12 states x 5 ads, 30,000 episodes.
+
+
+======================================================================
+SLIDE 1 - Teaching an RL Agent Where to Place Ads
+TIME: 0:00, about 30 seconds
+======================================================================
+POINT TO: the three orange numbers, left to right.
+
+SAY:
+Hi, this is my Week 1 project: a reinforcement learning agent that
+decides which ad to show each user on a digital ad platform, to raise
+click-through rate and return on investment.
+
+Three headline results. The agent earns 62 percent more revenue per
+user than a rule that always picks the highest-paying ad. Its
+click-through rate on test users is 13.9 percent, versus 4.3 percent
+for random ads. And it picks the best possible ad for every type of
+user.
+
+TRANSITION: "Let me start with why I picked Q-learning."
+
+
+======================================================================
+SLIDE 2 - Q-learning fits a small, discrete ad-placement problem
+TIME: about 0:30, about 40 seconds
+======================================================================
+POINT TO: the "Why Q-learning" bullets on the left, then the three
+cards on the right (State, Action, Episode).
+
+SAY:
+I chose Q-learning for three reasons. It learns only from the clicks
+it sees, without being told the real click rates. It can value keeping
+a user engaged, not just the next click. And the problem is small
+enough to fit in a simple table.
+
+I built my own environment that works like a Gym environment. The state
+is the user: one of four profiles, like bargain hunter, at low, medium,
+or high engagement. That's twelve states. The action is one of five
+ads. One episode is one user's visit, up to thirty ads.
+
+TRANSITION: "Next, how the agent gets rewarded."
+
+
+======================================================================
+SLIDE 3 - Rewards pay for clicks and penalize losing the user
+TIME: about 1:10, about 35 seconds
+======================================================================
+POINT TO: the three colored icons on the left, top to bottom. Then the
+Travel column in the table, especially the $3.00.
+
+SAY:
+A click earns the ad's revenue minus a ten-cent cost, and makes the
+user more engaged. An ignored ad costs ten cents, and if it wasn't
+relevant, there's a fifty percent chance engagement drops. If a user at
+low engagement drops again, they leave, and the agent loses an extra
+dollar.
+
+Look at the Travel ad. It pays the most, three dollars a click, but no
+one is really interested in it. A short-sighted rule keeps showing it
+and drives users away. Can the agent learn to avoid that trap?
+
+TRANSITION: "Here's how the learning works in code."
+
+
+======================================================================
+SLIDE 4 - A 12 x 5 Q-table, updated after every impression
+TIME: about 1:45, about 40 seconds
+======================================================================
+POINT TO: the code box (first line, then the last two lines), then the
+numbered steps, then the four cards along the bottom.
+
+SAY:
+The Q-table has twelve rows for the user states and five columns for
+the ads, starting at zero.
+
+Each time an ad is shown, the agent looks at the user, then picks an
+ad: sometimes a random one to explore, otherwise the best one it knows.
+It sees what happened and updates the table with the Bellman equation,
+the reward plus the discounted value of where the user ends up.
+
+I trained for thirty thousand sessions. One tuning lesson: with a fixed
+learning rate the agent only got two-thirds of users right. Lowering it
+gradually from 0.1 to 0.01 fixed that.
+
+TRANSITION: "So did it actually learn?"
+
+
+======================================================================
+SLIDE 5 - Reward per session climbed to the optimal level
+TIME: about 2:25, about 25 seconds
+======================================================================
+POINT TO: the blue line rising from the bottom left, the orange line
+(the best possible score), then the three blue numbers on the right.
+
+SAY:
+Each point is the average reward over five hundred training sessions.
+The orange line is the best possible score, which the agent never sees.
+
+At first, while it's mostly guessing, each session loses about a
+dollar. By around twenty thousand sessions, it reaches the orange line.
+Sessions grew from about six ads to nineteen, and the click-through
+rate more than tripled.
+
+TRANSITION: "Then I tested it on new users."
+
+
+======================================================================
+SLIDE 6 - Q-learning beats every baseline at test time
+TIME: about 2:50, about 40 seconds
+======================================================================
+POINT TO: the bars left to right, stopping on the blue Q-learning bar.
+Then the red "Travel Package" entries in the table.
+
+SAY:
+For testing, I ran five thousand new users through five strategies,
+with exploring turned off.
+
+Random ads and one ad for everyone both lose money. The short-sighted
+rule earns two dollars and nine cents per user. Q-learning earns three
+thirty-nine, matching the best possible score.
+
+The table shows why: for bargain hunters and fitness fans, the
+short-sighted rule shows the Travel ad, in red. The agent shows ads
+they care about, so they stay longer.
+
+One caveat: the short-sighted rule earns more per ad shown, because its
+visits end early. But per user, the agent wins.
+
+TRANSITION: "To wrap up."
+
+
+======================================================================
+SLIDE 7 - Takeaways, next steps and references
+TIME: about 3:30, about 30 seconds
+======================================================================
+POINT TO: "What worked," then "Next steps," then briefly the
+References box.
+
+SAY:
+The takeaway is that reward design drives behavior. Because losing a
+user was penalized, the agent learned to give up a bigger payout now
+for a longer, more valuable visit.
+
+The click rates here are my assumptions. Next, I'd calibrate them with
+real ad data, A/B test against the current system, and add context like
+device and ad fatigue using a deep Q-network or contextual bandit.
+
+My references are on the slide in APA format. Thanks for watching.
+
+END: about 4:00
+
+
+======================================================================
+OPTIONAL CODE DEMO (adds about 20-30 seconds)
+======================================================================
+After slide 4, switch to a terminal and run:
+
+    python ad_placement_qlearning.py
+
+SAY while it runs: "This trains the agent for thirty thousand sessions,
+then tests it against the other strategies."
+
+When it finishes, point to the TEST RESULTS table and the line
+"Policy agreement with optimal: 100% of states." Then switch back to
+slide 5. (Or open outputs/console_output.txt instead of running it
+live.)
+
+
+======================================================================
+QUICK RECORDING CHECKLIST
+======================================================================
+[ ] Put your name on the title slide before recording
+[ ] PowerPoint: Slide Show > Record (shows notes as a teleprompter)
+[ ] Practice once out loud and time it (aim for 3:30 to 4:30)
+[ ] Speak slowly on the numbers: 62%, 13.9%, $3.39 vs $2.09
+[ ] Export as MP4 (File > Export > Create a Video)

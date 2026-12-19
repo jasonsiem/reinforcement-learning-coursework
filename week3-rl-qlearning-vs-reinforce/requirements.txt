@@ -1,0 +1,5 @@
+gymnasium[classic-control]>=1.0   # CartPole-v1 (+ pygame for --demo and the GIFs)
+tensorflow>=2.16                   # REINFORCE policy network
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10                         # GIF export

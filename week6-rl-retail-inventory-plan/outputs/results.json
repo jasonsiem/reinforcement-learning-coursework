@@ -1,0 +1,721 @@
+{
+  "config": {
+    "stores": [
+      [
+        "Downtown flagship",
+        220,
+        1400,
+        0
+      ],
+      [
+        "Suburban mall",
+        160,
+        1000,
+        0
+      ],
+      [
+        "Airport kiosk",
+        90,
+        500,
+        0
+      ],
+      [
+        "College town",
+        120,
+        800,
+        0
+      ],
+      [
+        "Rural store A",
+        45,
+        320,
+        1
+      ],
+      [
+        "Rural store B",
+        35,
+        260,
+        1
+      ]
+    ],
+    "true": {
+      "season_amp": 0.3,
+      "season_phase": 8,
+      "holiday_weeks": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "holiday_mult": 1.55,
+      "nb_k": 12.0,
+      "shock_prob": 0.025,
+      "shock_len": [
+        4,
+        9
+      ],
+      "shock_mult": [
+        0.6,
+        1.6
+      ],
+      "supA": {
+        "name": "National supplier (A)",
+        "lead": 2,
+        "ontime": 0.88,
+        "delay_max": 2,
+        "unit_premium": 0.0
+      },
+      "supB": {
+        "name": "Regional small supplier (B)",
+        "lead": 1,
+        "ontime": 0.95,
+        "delay_max": 1,
+        "unit_premium": 0.6
+      },
+      "dc_capacity_A": 1100
+    },
+    "cost": {
+      "price": 25.0,
+      "unit": 10.0,
+      "hold": 0.25,
+      "short": 20.0,
+      "order_fixed": 40.0,
+      "over": 3.0
+    },
+    "weeks": 52,
+    "cover_levels": [
+      0.0,
+      3.0,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      7.0
+    ],
+    "n_states": 126,
+    "n_actions": 16,
+    "episodes": 3000,
+    "test_years": 200,
+    "seed": 6
+  },
+  "calibration": {
+    "store_mu_fitted": [
+      223.7,
+      156.8,
+      82.0,
+      116.9,
+      42.4,
+      33.8
+    ],
+    "store_mu_true": [
+      220,
+      160,
+      90,
+      120,
+      45,
+      35
+    ],
+    "nb_k_fitted": 7.57,
+    "nb_k_true": 12.0,
+    "supplierA_ontime_fitted": 0.856,
+    "supplierA_ontime_true": 0.88,
+    "supplierB_ontime_prior": 0.9,
+    "stockout_weeks_dropped": 169,
+    "season_index_fitted": [
+      0.679,
+      0.717,
+      0.75,
+      0.841,
+      0.884,
+      0.852,
+      0.877,
+      0.878,
+      1.027,
+      1.034,
+      1.072,
+      1.026,
+      0.987,
+      1.045,
+      1.154,
+      1.342,
+      1.233,
+      1.255,
+      1.415,
+      1.252,
+      1.176,
+      1.2,
+      1.252,
+      1.283,
+      1.235,
+      1.307,
+      1.274,
+      1.346,
+      1.125,
+      1.037,
+      1.048,
+      1.102,
+      1.082,
+      1.059,
+      0.914,
+      0.87,
+      0.824,
+      0.824,
+      0.749,
+      0.783,
+      0.786,
+      0.809,
+      0.699,
+      0.632,
+      0.579,
+      0.78,
+      0.918,
+      1.055,
+      1.003,
+      1.084,
+      0.979,
+      0.87
+    ]
+  },
+  "base_stock_tuning": [
+    {
+      "cover": 3.0,
+      "cost": 144871.27083333334
+    },
+    {
+      "cover": 4.0,
+      "cost": 62750.125
+    },
+    {
+      "cover": 4.5,
+      "cost": 44828.38333333333
+    },
+    {
+      "cover": 5.0,
+      "cost": 37309.575
+    },
+    {
+      "cover": 5.5,
+      "cost": 36134.55
+    },
+    {
+      "cover": 6.0,
+      "cost": 38002.61666666667
+    },
+    {
+      "cover": 7.0,
+      "cost": 44524.7125
+    }
+  ],
+  "base_stock_cover": 5.5,
+  "test_normal": [
+    {
+      "policy": "Legacy min/max",
+      "total_cost": 147077.25875,
+      "total_cost_ci95": 2793.4318512063182,
+      "fill_rate": 0.8084565121001255,
+      "fill_by_store": [
+        0.8361,
+        0.8199,
+        0.7864,
+        0.8134,
+        0.7931,
+        0.8018
+      ],
+      "worst_store_fill": 0.7864112739868055,
+      "fill_gap_large_vs_rural": 0.016520100078063482,
+      "stockout_week_share": 0.2837179487179487,
+      "supplierB_share": 0.0,
+      "cost_components": {
+        "hold": 7569.45875,
+        "short": 134916.6,
+        "order": 4591.2,
+        "over": 0.0,
+        "premium": 0.0
+      }
+    },
+    {
+      "policy": "Tuned base-stock",
+      "total_cost": 35721.00375,
+      "total_cost_ci95": 410.85708121308073,
+      "fill_rate": 0.9957741078859775,
+      "fill_by_store": [
+        0.9963,
+        0.9961,
+        0.9957,
+        0.9966,
+        0.9958,
+        0.9942
+      ],
+      "worst_store_fill": 0.9941593362846979,
+      "fill_gap_large_vs_rural": 0.0012160629433335401,
+      "stockout_week_share": 0.010544871794871792,
+      "supplierB_share": 0.0,
+      "cost_components": {
+        "hold": 20386.70375,
+        "short": 2990.3,
+        "order": 12344.0,
+        "over": 0.0,
+        "premium": 0.0
+      }
+    },
+    {
+      "policy": "Q-learning (cost only)",
+      "total_cost": 47831.1625,
+      "total_cost_ci95": 1174.1516003320864,
+      "fill_rate": 0.9789300909779391,
+      "fill_by_store": [
+        0.979,
+        0.9798,
+        0.9792,
+        0.9813,
+        0.9766,
+        0.9777
+      ],
+      "worst_store_fill": 0.9766170502340037,
+      "fill_gap_large_vs_rural": 0.002682122658226316,
+      "stockout_week_share": 0.04006410256410256,
+      "supplierB_share": 0.21136198722119126,
+      "cost_components": {
+        "hold": 20873.8575,
+        "short": 15228.6,
+        "order": 6951.4,
+        "over": 141.735,
+        "premium": 4635.57
+      }
+    },
+    {
+      "policy": "Q-learning + fairness",
+      "total_cost": 43885.8475,
+      "total_cost_ci95": 977.9862844190241,
+      "fill_rate": 0.9823246324745715,
+      "fill_by_store": [
+        0.9833,
+        0.9827,
+        0.9836,
+        0.9818,
+        0.9822,
+        0.9804
+      ],
+      "worst_store_fill": 0.9804281511723596,
+      "fill_gap_large_vs_rural": 0.001519175050030297,
+      "stockout_week_share": 0.034631410256410255,
+      "supplierB_share": 0.17028934447745875,
+      "cost_components": {
+        "hold": 21153.7975,
+        "short": 12949.8,
+        "order": 5801.4,
+        "over": 205.08,
+        "premium": 3775.77
+      }
+    }
+  ],
+  "test_stress": [
+    {
+      "policy": "Legacy min/max",
+      "total_cost": 281358.7175,
+      "total_cost_ci95": 3804.148889775625,
+      "fill_rate": 0.6792817340848742,
+      "fill_by_store": [
+        0.6977,
+        0.6921,
+        0.6546,
+        0.6835,
+        0.6716,
+        0.6762
+      ],
+      "worst_store_fill": 0.6546300821664691,
+      "fill_gap_large_vs_rural": 0.008109340285128885,
+      "stockout_week_share": 0.3588942307692308,
+      "supplierB_share": 0.0,
+      "cost_components": {
+        "hold": 6895.8175,
+        "short": 270053.1,
+        "order": 4409.8,
+        "over": 0.0,
+        "premium": 0.0
+      }
+    },
+    {
+      "policy": "Tuned base-stock",
+      "total_cost": 106102.31625,
+      "total_cost_ci95": 2461.9769514272193,
+      "fill_rate": 0.9089395119200602,
+      "fill_by_store": [
+        0.9098,
+        0.9102,
+        0.9085,
+        0.908,
+        0.9117,
+        0.9054
+      ],
+      "worst_store_fill": 0.9053843360097256,
+      "fill_gap_large_vs_rural": 0.0006115597689096974,
+      "stockout_week_share": 0.10955128205128205,
+      "supplierB_share": 0.0,
+      "cost_components": {
+        "hold": 15575.81625,
+        "short": 78318.9,
+        "order": 12207.6,
+        "over": 0.0,
+        "premium": 0.0
+      }
+    },
+    {
+      "policy": "Q-learning (cost only)",
+      "total_cost": 106681.07425,
+      "total_cost_ci95": 2812.5783574926954,
+      "fill_rate": 0.9129803449510928,
+      "fill_by_store": [
+        0.9149,
+        0.9164,
+        0.9091,
+        0.9155,
+        0.9176,
+        0.9044
+      ],
+      "worst_store_fill": 0.904366704842317,
+      "fill_gap_large_vs_rural": 0.0029672163144880415,
+      "stockout_week_share": 0.11344551282051281,
+      "supplierB_share": 0.32916157348062286,
+      "cost_components": {
+        "hold": 17995.50625,
+        "short": 73877.3,
+        "order": 6778.6,
+        "over": 166.98,
+        "premium": 7862.688
+      }
+    },
+    {
+      "policy": "Q-learning + fairness",
+      "total_cost": 109634.22724999998,
+      "total_cost_ci95": 2458.6376392442025,
+      "fill_rate": 0.9081164957725218,
+      "fill_by_store": [
+        0.9095,
+        0.9091,
+        0.9079,
+        0.9078,
+        0.9107,
+        0.9038
+      ],
+      "worst_store_fill": 0.9038028584968546,
+      "fill_gap_large_vs_rural": 0.0013153788716759873,
+      "stockout_week_share": 0.10641025641025642,
+      "supplierB_share": 0.2240057112725668,
+      "cost_components": {
+        "hold": 19025.78625,
+        "short": 78878.1,
+        "order": 6287.6,
+        "over": 81.06,
+        "premium": 5361.680999999999
+      }
+    }
+  ],
+  "curve_cost": [
+    {
+      "episode": 100,
+      "total_cost": 298474.9,
+      "fill": 0.595970944886628
+    },
+    {
+      "episode": 200,
+      "total_cost": 575121.6733333333,
+      "fill": 0.21980902022623533
+    },
+    {
+      "episode": 300,
+      "total_cost": 382437.4266666667,
+      "fill": 0.4870133897080905
+    },
+    {
+      "episode": 400,
+      "total_cost": 170690.79499999998,
+      "fill": 0.805150418025078
+    },
+    {
+      "episode": 500,
+      "total_cost": 181622.46833333332,
+      "fill": 0.7858924163390164
+    },
+    {
+      "episode": 600,
+      "total_cost": 207844.255,
+      "fill": 0.7445070295194727
+    },
+    {
+      "episode": 700,
+      "total_cost": 60248.54333333333,
+      "fill": 0.9568205003423891
+    },
+    {
+      "episode": 800,
+      "total_cost": 64332.555,
+      "fill": 0.9498373299273434
+    },
+    {
+      "episode": 900,
+      "total_cost": 60983.43833333334,
+      "fill": 0.9572079120702559
+    },
+    {
+      "episode": 1000,
+      "total_cost": 51340.42166666666,
+      "fill": 0.9788346020969658
+    },
+    {
+      "episode": 1100,
+      "total_cost": 57584.68833333333,
+      "fill": 0.972251330270454
+    },
+    {
+      "episode": 1200,
+      "total_cost": 56038.64166666668,
+      "fill": 0.9655268436665788
+    },
+    {
+      "episode": 1300,
+      "total_cost": 57058.33666666666,
+      "fill": 0.9680391740777964
+    },
+    {
+      "episode": 1400,
+      "total_cost": 48337.00166666667,
+      "fill": 0.9754710657588352
+    },
+    {
+      "episode": 1500,
+      "total_cost": 45077.70999999999,
+      "fill": 0.9829135259479194
+    },
+    {
+      "episode": 1600,
+      "total_cost": 62125.73666666667,
+      "fill": 0.9516492730688324
+    },
+    {
+      "episode": 1700,
+      "total_cost": 48415.229999999996,
+      "fill": 0.9795397347759587
+    },
+    {
+      "episode": 1800,
+      "total_cost": 41780.83,
+      "fill": 0.9873873953006495
+    },
+    {
+      "episode": 1900,
+      "total_cost": 43788.77,
+      "fill": 0.9868115939004564
+    },
+    {
+      "episode": 2000,
+      "total_cost": 43967.409999999996,
+      "fill": 0.981511196747752
+    },
+    {
+      "episode": 2100,
+      "total_cost": 42673.84833333334,
+      "fill": 0.9906998602653176
+    },
+    {
+      "episode": 2200,
+      "total_cost": 46798.125,
+      "fill": 0.9811664573942196
+    },
+    {
+      "episode": 2300,
+      "total_cost": 41392.25166666667,
+      "fill": 0.9855729601066429
+    },
+    {
+      "episode": 2400,
+      "total_cost": 44845.96833333334,
+      "fill": 0.9750218745888463
+    },
+    {
+      "episode": 2500,
+      "total_cost": 46951.83500000001,
+      "fill": 0.9810927166054055
+    },
+    {
+      "episode": 2600,
+      "total_cost": 48506.649999999994,
+      "fill": 0.9851623987758736
+    },
+    {
+      "episode": 2700,
+      "total_cost": 44241.76500000001,
+      "fill": 0.9846670357243549
+    },
+    {
+      "episode": 2800,
+      "total_cost": 51173.78,
+      "fill": 0.9787137254710119
+    },
+    {
+      "episode": 2900,
+      "total_cost": 47139.04166666667,
+      "fill": 0.9804284217504602
+    },
+    {
+      "episode": 3000,
+      "total_cost": 51318.545,
+      "fill": 0.9752296438836096
+    }
+  ],
+  "curve_fair": [
+    {
+      "episode": 100,
+      "total_cost": 269859.41333333333,
+      "fill": 0.6634798040632295
+    },
+    {
+      "episode": 200,
+      "total_cost": 128474.59833333334,
+      "fill": 0.8572664462325075
+    },
+    {
+      "episode": 300,
+      "total_cost": 226462.30666666664,
+      "fill": 0.712267647555893
+    },
+    {
+      "episode": 400,
+      "total_cost": 101675.77,
+      "fill": 0.8945319482929261
+    },
+    {
+      "episode": 500,
+      "total_cost": 62930.52666666666,
+      "fill": 0.9547902757747401
+    },
+    {
+      "episode": 600,
+      "total_cost": 126327.24166666667,
+      "fill": 0.8488784472475314
+    },
+    {
+      "episode": 700,
+      "total_cost": 61034.22999999999,
+      "fill": 0.9527362176741783
+    },
+    {
+      "episode": 800,
+      "total_cost": 64009.30000000002,
+      "fill": 0.9514392247395661
+    },
+    {
+      "episode": 900,
+      "total_cost": 81501.04333333335,
+      "fill": 0.9378358730820587
+    },
+    {
+      "episode": 1000,
+      "total_cost": 47622.286666666674,
+      "fill": 0.9775363913102938
+    },
+    {
+      "episode": 1100,
+      "total_cost": 63648.42166666666,
+      "fill": 0.9592925174374449
+    },
+    {
+      "episode": 1200,
+      "total_cost": 67785.70999999999,
+      "fill": 0.9531657807051301
+    },
+    {
+      "episode": 1300,
+      "total_cost": 62506.838333333326,
+      "fill": 0.9571826802503608
+    },
+    {
+      "episode": 1400,
+      "total_cost": 69944.71833333332,
+      "fill": 0.9548538674006105
+    },
+    {
+      "episode": 1500,
+      "total_cost": 56687.725,
+      "fill": 0.9687125273665191
+    },
+    {
+      "episode": 1600,
+      "total_cost": 49881.581666666665,
+      "fill": 0.9824170366406343
+    },
+    {
+      "episode": 1700,
+      "total_cost": 44964.60833333333,
+      "fill": 0.9851229018434429
+    },
+    {
+      "episode": 1800,
+      "total_cost": 44154.548333333325,
+      "fill": 0.9831032406622026
+    },
+    {
+      "episode": 1900,
+      "total_cost": 59711.9,
+      "fill": 0.9693674122927334
+    },
+    {
+      "episode": 2000,
+      "total_cost": 43627.659999999996,
+      "fill": 0.9862199490599023
+    },
+    {
+      "episode": 2100,
+      "total_cost": 42780.14499999999,
+      "fill": 0.9891586876855182
+    },
+    {
+      "episode": 2200,
+      "total_cost": 48771.66666666666,
+      "fill": 0.9780810713278103
+    },
+    {
+      "episode": 2300,
+      "total_cost": 45261.27333333333,
+      "fill": 0.9802920458396781
+    },
+    {
+      "episode": 2400,
+      "total_cost": 60413.21166666667,
+      "fill": 0.9604155032432686
+    },
+    {
+      "episode": 2500,
+      "total_cost": 46170.29833333333,
+      "fill": 0.9918764062875373
+    },
+    {
+      "episode": 2600,
+      "total_cost": 41321.73666666668,
+      "fill": 0.9922983811023383
+    },
+    {
+      "episode": 2700,
+      "total_cost": 47619.01,
+      "fill": 0.9809929309798971
+    },
+    {
+      "episode": 2800,
+      "total_cost": 43859.361666666664,
+      "fill": 0.987344563181079
+    },
+    {
+      "episode": 2900,
+      "total_cost": 50440.909999999996,
+      "fill": 0.9820949706641416
+    },
+    {
+      "episode": 3000,
+      "total_cost": 43152.57166666667,
+      "fill": 0.9832041858040561
+    }
+  ],
+  "runtime_s": 67.1
+}

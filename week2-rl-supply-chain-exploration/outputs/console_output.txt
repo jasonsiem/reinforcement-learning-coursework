@@ -1,0 +1,60 @@
+==============================================================================
+Q-LEARNING EXPLORATION STRATEGIES - PHARMACEUTICAL SUPPLY CHAIN
+==============================================================================
+Environment backend : built-in Discrete space (gymnasium not installed)
+States x actions    : 50 x 10 (hospital level x pharmacy level x regime) x (plan x route)
+Episodes x seeds    : 3000 x 10  (26 weeks/episode)
+alpha=0.1, gamma=0.95, Q initialised to zeros
+
+  trained e-greedy (e=0.01)          [epsilon=0.01]  ( 24.4s)
+  trained e-greedy (e=0.1)           [epsilon=0.1]  ( 32.5s)
+  trained e-greedy (e=0.3)           [epsilon=0.3]  ( 25.3s)
+  trained e-greedy (decay 1->0.01)   [epsilon 1->0.01 over 60% of episodes]  ( 26.7s)
+  trained Softmax (tau=0.5)          [tau=0.5]  ( 54.7s)
+  trained Softmax (decay 2->0.02)    [tau 2->0.02 over 60% of episodes]  ( 53.2s)
+  trained UCB (c=0.5)                [c=0.5]  ( 45.1s)
+  trained UCB (c=2)                  [c=2]  ( 49.0s)
+
+TRAINING (mean over seeds)
+Strategy                    avg reward last10% rwd train cost$  explore% early/late  coverage  ep->90%
+e-greedy (e=0.01)                 4.11        4.51       4,269        0.8 / 0.9         59.6%    never
+e-greedy (e=0.1)                  4.41        6.89       4,225        9.0 / 8.9         76.2%    never
+e-greedy (e=0.3)                  1.40        4.27       4,519       26.5 / 26.9        89.6%    never
+e-greedy (decay 1->0.01)          5.93       10.34       4,087       61.3 / 0.9         89.6%      906
+Softmax (tau=0.5)                 7.43        8.50       3,930       46.2 / 27.6        80.6%      510
+Softmax (decay 2->0.02)           8.07       11.59       3,882       77.0 / 0.0         92.2%      549
+UCB (c=0.5)                       6.76        7.26       4,011        9.4 / 0.0         80.9%    never
+UCB (c=2)                         7.82        8.76       3,953       24.3 / 0.0         88.2%      821
+
+TEST: greedy policy, 1000 unseen scenarios (mean +/- s.d. over seeds)
+Policy                              profit$  total cost$ dist cost$ stockout%  fill% on-time% express% expired
+e-greedy (e=0.3)                      1,351   3,477+/-38      2,375      1.31   98.7     68.6      2.8     0.0
+Softmax (decay 2->0.02)               1,156   3,585+/-28      2,360      3.10   96.9     68.9      2.4     0.0
+Softmax (tau=0.5)                     1,086   3,645+/-87      2,425      3.30   96.7     70.4      4.2     0.0
+e-greedy (decay 1->0.01)              1,072   3,674+/-47      2,482      2.99   97.0     71.6      5.1     0.0
+e-greedy (e=0.1)                        997   3,758+/-60      2,566      2.81   97.2     71.7      6.9     0.0
+UCB (c=2)                               880   3,872+/-99      2,695      2.86   97.1     71.8      6.9     0.0
+UCB (c=0.5)                             729   3,966+/-152     2,695      4.04   96.0     73.2      8.4     0.0
+Base-stock rule (Standard route)        567   4,107+/-0       2,651      4.47   95.5     70.0      0.0     0.1
+e-greedy (e=0.01)                       491   4,195+/-79      2,877      4.22   95.8     74.5     14.2     0.0
+Random actions                       -3,051   7,125+/-0       3,740     16.73   83.3     83.0     39.7    13.8
+
+LEARNED POLICY - e-greedy (e=0.3) (majority vote over seeds)
+Rows = hospital stock, columns = pharmacy stock; cell = plan/route (S=Standard, E=Express)
+  Regime: Normal
+   Hosp\Pharm          0-9       10-19       20-29       30-44       45-60
+         0-9       Large/S     Large/S       H15/E       H15/E       H15/E
+       10-19       Large/S     Large/S       H15/S       H15/S        Hold
+       20-29       Large/S     Large/S        Hold        Hold        Hold
+       30-44         P10/S       P10/S        Hold        Hold        Hold
+       45-60         P10/S       P10/S       P10/S        Hold        Hold
+  Regime: Surge
+   Hosp\Pharm          0-9       10-19       20-29       30-44       45-60
+         0-9       Large/E     Large/E       H15/E       H15/S        Hold
+       10-19       Large/S     Large/S     Large/S       H15/E        Hold
+       20-29       Large/S     Large/S     Large/S        Hold       P10/S
+       30-44         P10/E     Large/S     Large/S        Hold        Hold
+       45-60         P10/S        Hold       H15/S        Hold        Hold
+
+Best strategy on test cost: e-greedy (e=0.3)
+Outputs written to week2-rl-supply-chain-exploration\outputs  (total 317s)

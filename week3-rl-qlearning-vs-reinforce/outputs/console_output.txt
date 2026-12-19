@@ -1,0 +1,65 @@
+==============================================================================
+Week 3: Q-Learning (value-based) vs. REINFORCE (policy-based) on CartPole-v1
+==============================================================================
+gymnasium 1.4.0 | tensorflow 2.20.0 | numpy 2.3.5
+1000 training episodes x 5 seeds per method; 100 greedy test episodes per seed; 8 processes
+Q-Learning : bins=(3, 3, 6, 12) (648 states x 2 actions), gamma=0.99, alpha 0.5->0.05, epsilon 1.0->0.01 (over first 50% of episodes)
+REINFORCE  : 4-24-2 network, Adam lr=0.01, gamma=0.99, normalised discounted returns
+
+[1/2] Training both methods ...
+    Q-Learning seed 0: avg100 at ep 250/500/750/1000 = 47/194/430/472 | train 67.1s | greedy test final = 94.6, best ckpt (ep 950) = 500.0
+    Q-Learning seed 1: avg100 at ep 250/500/750/1000 = 53/197/429/427 | train 65.4s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    Q-Learning seed 2: avg100 at ep 250/500/750/1000 = 49/146/402/463 | train 62.8s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    Q-Learning seed 3: avg100 at ep 250/500/750/1000 = 46/126/447/488 | train 57.4s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    Q-Learning seed 4: avg100 at ep 250/500/750/1000 = 41/234/314/312 | train 62.9s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    REINFORCE  seed 0: avg100 at ep 250/500/750/1000 = 469/478/498/500 | train 49.2s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    REINFORCE  seed 1: avg100 at ep 250/500/750/1000 = 179/325/424/497 | train 44.3s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    REINFORCE  seed 2: avg100 at ep 250/500/750/1000 = 417/458/497/499 | train 49.5s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    REINFORCE  seed 3: avg100 at ep 250/500/750/1000 = 369/500/500/500 | train 38.3s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+    REINFORCE  seed 4: avg100 at ep 250/500/750/1000 = 408/419/500/306 | train 35.0s | greedy test final = 500.0, best ckpt (ep 1000) = 500.0
+
+==============================================================================
+RESULTS (mean over 5 seeds)
+==============================================================================
+Metric                                          Q-Learning       REINFORCE
+Mean reward per training episode                     247.2           389.4
+Cumulative reward, all 1,000 episodes              247,181         389,399
+Episodes to 100-ep avg >= 195                          543             196
+Episodes to 100-ep avg >= 475 (solved)                 641             351
+Successful episodes (500 steps)                      369.2           671.6
+Successful episodes, last 100                         77.4            85.2
+Final 100-episode average reward                     432.3           460.4
+Reward s.d. within last 100 episodes                 115.3            37.0
+Training time per seed (s)                            63.1            43.3
+Greedy test, final policy                            418.9           500.0
+Greedy test, final policy, success rate                80%            100%
+Greedy test, best checkpoint                         500.0           500.0
+Greedy test, best checkpoint, success                 100%            100%
+
+  Q-Learning:
+    seeds reaching 195: 5/5 at episodes [501, 500, 541, 681, 490]
+    seeds reaching 475: 5/5 at episodes [578, 583, 697, 759, 586]
+    final-100 training avg per seed : [471.7, 427.1, 462.8, 488.5, 311.5]
+    greedy test, final policy       : [94.6, 500.0, 500.0, 500.0, 500.0]
+    greedy test, best checkpoint    : [500.0, 500.0, 500.0, 500.0, 500.0] (episodes [950, 1000, 1000, 1000, 1000])
+  REINFORCE:
+    seeds reaching 195: 5/5 at episodes [161, 255, 179, 195, 190]
+    seeds reaching 475: 5/5 at episodes [261, 348, 402, 473, 271]
+    final-100 training avg per seed : [500.0, 497.1, 499.1, 500.0, 306.0]
+    greedy test, final policy       : [500.0, 500.0, 500.0, 500.0, 500.0]
+    greedy test, best checkpoint    : [500.0, 500.0, 500.0, 500.0, 500.0] (episodes [1000, 1000, 1000, 1000, 1000])
+
+[2/2] Sensitivity study (3 seeds per setting) ...
+    Method     Setting                     final100    to 195  test final  test best
+    Q-Learning 1x1x6x12 (72 states)           489.7 534 (3/3)       500.0      500.0   per seed: [500, 500, 500]
+    Q-Learning 3x3x6x12 (648, default)        453.8 514 (3/3)       364.6      500.0   per seed: [94, 500, 500]
+    Q-Learning 6x6x12x12 (5,184, template)     438.9 468 (3/3)       433.9      433.9   per seed: [493, 500, 309]
+    REINFORCE  lr = 0.001                     179.1 953 (2/3)       459.5      458.2   per seed: [500, 488, 391]
+    REINFORCE  lr = 0.01 (default)            498.7 198 (3/3)       500.0      500.0   per seed: [500, 500, 500]
+    REINFORCE  lr = 0.05                      251.4 147 (2/3)       279.8      336.5   per seed: [500, 10, 330]
+
+GIF q_learning_seed0.gif: reward = 90.0
+GIF q_learning_seed1.gif: reward = 500.0
+GIF reinforce_seed0.gif: reward = 500.0
+
+Total run time 323s. All outputs written to week3-rl-qlearning-vs-reinforce\outputs

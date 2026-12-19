@@ -1,0 +1,183 @@
+SPEAKING NOTES
+Week 2 Assignment: Exploration vs. Exploitation in a Pharmaceutical Supply Chain
+Deck: Week2_Exploration_vs_Exploitation_Supply_Chain.pptx (7 slides)
+Target length: about 4 minutes (3-5 minutes allowed)
+
+HOW TO USE
+- Each slide has TIME, POINT TO (what to show) and SAY (the script).
+- The SAY parts total about 560 words, which is about 4 minutes.
+- Numbers to get right:
+    best policy (e = 0.3): $3,477 per 26 weeks, 1.3% stockouts
+    base-stock rule: $4,107, 4.5% stockouts  -> 15% cheaper
+    decaying Softmax: cheapest to train ($3,882/episode), only $107 behind
+    e = 0.01: $4,195, worse than the base-stock rule
+    50 states x 10 actions, 8 strategies x 10 seeds, 3,000 episodes
+
+
+======================================================================
+SLIDE 1 - Exploration vs. Exploitation in a Pharmaceutical Supply Chain
+TIME: 0:00, about 30 seconds
+======================================================================
+POINT TO: the three orange numbers, left to right.
+
+SAY:
+This is my Week 2 project on exploration versus exploitation in
+reinforcement learning, applied to a pharmaceutical supply chain.
+Each week, an agent decides how much medication to ship to a hospital
+and a pharmacy, and whether to use cheap ground shipping or express.
+
+I tested eight exploration strategies, ten runs each. The best learned
+policy is 15 percent cheaper than a standard reorder rule, and cuts
+stockouts from 4.5 to 1.3 percent.
+
+TRANSITION: "First, the setup."
+
+
+======================================================================
+SLIDE 2 - Q-learning fits a small, discrete weekly shipping decision
+TIME: about 0:30, about 40 seconds
+======================================================================
+POINT TO: the bullets on the left, then the flow diagram left to
+right, then the State and Action cards.
+
+SAY:
+I used Q-learning because it learns from experience alone. It never
+sees the real demand or delay probabilities.
+
+The distribution center ships to two sites. Ground is cheap but late
+a quarter of the time, and almost half the time during a demand surge.
+Express costs about twice as much but is almost always on time.
+
+The state is the stock level at each site plus normal or surge demand:
+50 states. The action is one of five shipment plans times two routes:
+10 actions. One episode is 26 weeks.
+
+TRANSITION: "Here's how the agent is scored."
+
+
+======================================================================
+SLIDE 3 - Rewards turn profit, stockouts and waste into one score
+TIME: about 1:10, about 35 seconds
+======================================================================
+POINT TO: the formula bar, then the red Stockout card, then the
+Late delivery card.
+
+SAY:
+The reward is weekly profit. The agent earns 8 dollars per unit
+dispensed and pays for shipping.
+
+The biggest penalty is a stockout, 25 dollars per unit, because a
+patient goes without medication. Holding stock and expired overstock
+also cost money, so flooding the sites doesn't pay. A late shipment
+costs 30 dollars and arrives too late to prevent that week's stockout.
+
+So the agent must learn when express is worth paying for.
+
+TRANSITION: "Now the exploration strategies."
+
+
+======================================================================
+SLIDE 4 - Three ways to trade a proven route for an untried one
+TIME: about 1:45, about 40 seconds
+======================================================================
+POINT TO: the update rule at the top, then each card left to right.
+
+SAY:
+Every strategy uses the same Q-learning update. Only the way it picks
+actions changes.
+
+Epsilon-greedy picks a random action some fraction of the time. I
+tried 1, 10 and 30 percent, plus a rate that starts high and decays.
+
+Softmax picks actions in proportion to how good they look, so it
+tries near-best options often and bad ones rarely.
+
+UCB favors actions it has tried least, and that bonus shrinks as it
+gains experience.
+
+All strategies saw the same demand, so the differences come from
+exploration alone.
+
+TRANSITION: "So how did they learn?"
+
+
+======================================================================
+SLIDE 5 - Decaying exploration starts slow, then learns the most
+TIME: about 2:25, about 35 seconds
+======================================================================
+POINT TO: the purple line (fast rise, flat), the teal and orange lines
+(low start, highest finish), the navy line (low).
+
+SAY:
+UCB, in purple, learns fastest but levels off early. It stops
+exploring before its estimates are accurate.
+
+The decaying strategies, teal and orange, lose money at first because
+they explore almost every week. Then they overtake everyone. Decaying
+Softmax ends with the highest training reward.
+
+Epsilon 0.3, in navy, looks worst here, because 30 percent of its
+weeks are still random. But that doesn't mean it learned less.
+
+TRANSITION: "Here's what each one actually learned."
+
+
+======================================================================
+SLIDE 6 - More exploration learns better policies, at a higher cost
+TIME: about 3:00, about 40 seconds
+======================================================================
+POINT TO: the navy dot bottom right, the teal dot bottom left, the
+light dot at the top. Then the top two rows of the table.
+
+SAY:
+Here exploration is off, and each policy is tested on 1,000 new
+scenarios. Left to right is cost while learning; bottom is a better
+final policy.
+
+Epsilon 0.3 learns the best policy, 3,477 dollars with 1.3 percent
+stockouts, but it's the most expensive to train.
+Decaying Softmax is the cheapest to train, and only 107 dollars behind.
+Epsilon 0.01 barely explores, and ends up worse than the simple rule.
+
+Note that the best policies have the lowest on-time rate. They keep
+buffer stock and use express only when stock is critical.
+
+TRANSITION: "To wrap up."
+
+
+======================================================================
+SLIDE 7 - Explore deliberately, then exploit
+TIME: about 3:40, about 25 seconds
+======================================================================
+POINT TO: the four numbered points, then the Recommendation line.
+
+SAY:
+Too little exploration is expensive. More exploration finds better
+policies but costs more to learn. Decaying Softmax gives the best
+balance, and UCB stopped exploring too early in this noisy setting.
+
+My recommendation: explore heavily in a simulator, and use decaying
+Softmax if the agent learns on the live supply chain.
+
+References are on the slide in APA format. Thanks for watching.
+
+END: about 4:05
+
+
+======================================================================
+OPTIONAL CODE DEMO (adds about 20 seconds)
+======================================================================
+After slide 4, open outputs/console_output.txt (a full live run takes
+about 5 minutes, too long to show).
+SAY: "This is the output: the training summary for each strategy, then
+the test table." Point to the TEST table, then go back to slide 5.
+
+
+======================================================================
+RECORDING CHECKLIST
+======================================================================
+[ ] Put your name on the title slide
+[ ] PowerPoint: Slide Show > Record (shows notes as a teleprompter)
+[ ] Practice once out loud and time it (aim for 3:30 to 4:30)
+[ ] Slow down on the numbers: 15%, 1.3% vs 4.5%, $3,477, $107
+[ ] Export as MP4 (File > Export > Create a Video)

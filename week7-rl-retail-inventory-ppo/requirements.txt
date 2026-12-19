@@ -1,0 +1,7 @@
+numpy>=1.24          # simulator (src/inventory_env.py)
+torch>=2.1           # PPO actor-critic (src/ppo.py, src/train.py)
+gymnasium>=0.29      # Gymnasium wrapper + check_env (optional for training)
+matplotlib>=3.8      # evaluate.py charts
+python-pptx>=1.0     # build_deck.py
+sagemaker>=2.200,<3  # notebook only (SageMaker notebook instance)
+boto3                # notebook only
