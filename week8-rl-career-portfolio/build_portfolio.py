@@ -362,7 +362,7 @@ table(doc, ["Area", "Before (Sep 2025)", "After (Dec 2026)"], [
      "cloud, visualization, architecture and delivery"],
     ["Projects", "None", "Six projects, each with a quantified outcome; the top four from this course; code on GitHub"],
     ["Experience", "Duty lists of 7–8 bullets per role", "Outcome-focused bullets; one Infosys block with the current Lumen role"],
-    ["Length and accuracy", "3 pages; old address; Master's dated 12/2024", "2 pages; Tampa; GitHub link; expected Dec 2026"],
+    ["Length and accuracy", "3 pages; old address; Master's dated 12/2024", "2 pages; Tampa; GitHub link; Master's dated Dec 2026"],
 ], widths=[1.3, 2.6, 2.9], size=9, bold_first_col=True)
 
 # ---------------------------------------------------------------- reflection
