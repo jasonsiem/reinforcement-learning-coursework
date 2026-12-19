@@ -45,7 +45,7 @@ para(doc, [("Jason Siem", None, "b")], size=14, after=2)
 para(doc, "Master of Science in Data Science · Concordia University, St. Paul", size=11, color=GREY, after=2)
 para(doc, "Reinforcement Learning course · Week 8 portfolio assignment · December 2026", size=11, color=GREY,
      after=2)
-para(doc, "Tampa, FL · github.com/jasonsiem", size=11, color=GREY, after=30)
+para(doc, "Tampa, FL · siemtime@gmail.com · (612) 598-4619 · github.com/jasonsiem", size=11, color=GREY, after=30)
 
 table(doc, ["#", "Portfolio piece", "Headline result"], [
     ["1", "Retail inventory optimization with constrained PPO (Week 7)",
@@ -58,7 +58,7 @@ table(doc, ["#", "Portfolio piece", "Headline result"], [
      "REINFORCE reached the balancing threshold 2.8× faster (196 vs. 543 episodes)"],
 ], widths=[0.3, 3.0, 3.5], size=9.5)
 para(doc, "Supporting materials in this portfolio are taken from the code, logs and held-out test results of "
-          "each assignment. Every number can be regenerated from the project folders listed in Appendix A.",
+          "each assignment. All code is public on GitHub, and every number can be regenerated from the repository listed in Appendix A.",
      size=9, color=GREY)
 page_break(doc)
 
@@ -349,16 +349,20 @@ table(doc, ["Skill", "Evidence in this portfolio"], [
 h1("4. Resume updates")
 para(doc, "My resume was last revised in September 2025. The updated version adds a reinforcement-learning skills "
           "group, a Projects section led by four course projects with measured results, a summary rewritten "
-          "around decision systems, and fixes to dated details and typos. The side-by-side comparison was "
-          "submitted with the course assignment.")
+          "around decision systems, and fixes to dated details and typos. I also audited the projects from every "
+          "course in my Master's program and added the skills they show: deep learning, NLP and generative AI, "
+          "big data and streaming, cloud infrastructure, databases, enterprise architecture and project "
+          "management. The side-by-side comparison was submitted with the course "
+          "assignment.")
 table(doc, ["Area", "Before (Sep 2025)", "After (Dec 2026)"], [
     ["Summary", "Generic: “10+ years”, “positive attitude”, “drive to learn”",
      "Decision systems end to end, with two measured RL results"],
     ["Skills", "No reinforcement learning; “Ai Development” line with typos",
-     "RL methods, RL tooling (Gymnasium, PyTorch, TensorFlow, SageMaker), experiment design"],
-    ["Projects", "None", "Six projects, each with a quantified outcome; the top four from this course"],
-    ["Experience", "Duty lists of 7–8 bullets per role", "Fewer, outcome-focused bullets; one Infosys block"],
-    ["Length and accuracy", "3 pages; old address; Master's dated 12/2024", "2 pages; Tampa; expected Dec 2026"],
+     "11 groups: RL, machine and deep learning, NLP and generative AI, MLOps, big data and streaming, databases, "
+     "cloud, visualization, architecture and delivery"],
+    ["Projects", "None", "Six projects, each with a quantified outcome; the top four from this course; code on GitHub"],
+    ["Experience", "Duty lists of 7–8 bullets per role", "Outcome-focused bullets; one Infosys block with the current Lumen role"],
+    ["Length and accuracy", "3 pages; old address; Master's dated 12/2024", "2 pages; Tampa; GitHub link; expected Dec 2026"],
 ], widths=[1.3, 2.6, 2.9], size=9, bold_first_col=True)
 
 # ---------------------------------------------------------------- reflection
@@ -380,9 +384,10 @@ para(doc, "The course also connected to work I already do. My Infosys roles have
           "the objective instead of patching them on afterwards, which matters most where decisions affect "
           "customers and smaller stores.")
 para(doc, "Professionally, I am more confident presenting technical trade-offs: every week ended with a deck and a "
-          "recorded walkthrough for a business audience. Next, I plan to publish the Week 4 and Week 7 projects "
-          "on GitHub with short videos, try a curriculum-trained version of the inventory agent, and target ML "
-          "and data-engineering roles in operations, logistics and telecom.")
+          "recorded walkthrough for a business audience. I have published every project from this course on "
+          "GitHub (github.com/jasonsiem), with personal data and credentials removed first. Next, I plan to add "
+          "short videos to the Week 4 and Week 7 projects, try a curriculum-trained version of the inventory "
+          "agent, and target ML and data-engineering roles in operations, logistics and telecom.")
 
 # ---------------------------------------------------------------- references
 h1("References")
@@ -413,14 +418,15 @@ for r in refs:
 # ---------------------------------------------------------------- appendix
 page_break(doc)
 h1("Appendix A. Where each piece lives")
-table(doc, ["Piece", "Project folder", "Key files"], [
+para(doc, "All projects are in one public repository: " + "https://github.com/jasonsiem/reinforcement-learning-coursework" + ". Each row below is a folder in it.")
+table(doc, ["Piece", "Folder (github.com/jasonsiem/reinforcement-learning-coursework)", "Key files"], [
     ["1", "week7-rl-retail-inventory-ppo", "src/ppo.py, src/train.py, sagemaker_rl_inventory.ipynb, outputs/results.json"],
     ["2", "week4-rl-sagemaker-dynamic-pricing", "src/train.py, sagemaker_rl_pricing.ipynb, outputs/charts/"],
     ["3", "week5-rl-multi-agent-drone-hrl", "mas_drone_hrl.py, outputs/charts/demo_episode.gif"],
     ["4", "week3-rl-qlearning-vs-reinforce", "cartpole_qlearning_vs_reinforce.py, outputs/learning_curves.png"],
     ["–", "week1, week2, week6 folders", "Code, outputs and decks for the supporting work"],
 ], widths=[0.5, 2.6, 3.7], size=8.5)
-para(doc, "The folders also hold each week's deck, speaker notes and video script.", size=9,
+para(doc, "The folders also hold each week's deck, speaker notes and video script. The repository README links every week.", size=9,
      color=GREY)
 
 # footer page numbers
